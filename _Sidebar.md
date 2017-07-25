@@ -1,0 +1,6 @@
+- [Home](home)
+- [Development Quickstart](quickstart)
+  - [Frontend](developing-the-front-end)
+  - [Backend](developing-the-back-end)
+- Guides
+  - [Creating Jupyter widgets](adding-a-new-jupyter-widget)
