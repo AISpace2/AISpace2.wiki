@@ -1,0 +1,1 @@
+We follow [Google's style guide](https://google.github.io/styleguide/pyguide.html). See docstrings examples [here](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
