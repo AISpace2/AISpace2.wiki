@@ -389,6 +389,4 @@ It's easy to forget calling `touch()` on the view, but it is required to alert J
 
 # Closing Words
 
-You've done it! You've created a Jupyter widget that can display HTML on the screen, synchronize values of variables, and send messages to and fro. With these building blocks, you are ready to create complex, interactive Jupyter widgets like those found in this project.
-
-One last thing that you need to know: synchronization and message sending happen _asynchronously_. This means that you can't assume setting a value in the backend will make it immediately available to the frontend. Instead, you need to wait for the `change:var` message in JavaScript or the `@observe` function in Python to be called before acting upon a changed value.
+You've done it! You've created a Jupyter widget that can display HTML on the screen, synchronize values of variables, and send messages to and fro. With these building blocks, you are ready to create complex, interactive Jupyter widgets like those found in this project. If you want to learn more about how Jupyter widgets work in our project, consult [[Jupyter Technicalities|Jupyter-Technicalities]] for more informaiton.
