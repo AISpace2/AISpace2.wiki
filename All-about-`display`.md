@@ -1,3 +1,12 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Introduction](#introduction)
+- [Display Levels](#display-levels)
+- [Matching `display`](#matching-display)
+- [Blocking](#blocking)
+</details>
+
 # Introduction
 
 Any algorithm that inherits from `Displayable` receives one thing in common: the `display()` function, which is intended to output the current state of the algorithm and is used as a hook to allow different visualizations to update, whether that be by printing out the text to console or updating interactive widgets, like we do here. Because `display()` is so prevalent across the algorithms, and because how it works can tell us a lot about how we use Jupyter, it is worth dedicating a page to.
