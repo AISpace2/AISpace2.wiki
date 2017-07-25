@@ -1,10 +1,12 @@
 To install a development version of the extension, run the following:
 
-$ git clone https://github.com/aispace2/aispace2.git
-$ cd aispace2
-$ ./server.sh
+```sh
+git clone https://github.com/aispace2/aispace2.git
+cd aispace2
+./server.sh
+```
 
-Note that ./server.sh uses pip3. You may need to change it to use pip if that is not available.
+Note that `./server.sh` uses `pip3`. You may need to change it to use `pip` if that is not available.
 
 This will install the extension locally and link it to Jupyter. You will only need to do this once.
 
