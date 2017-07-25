@@ -6,6 +6,10 @@
 - [Asynchrony](#asynchrony)
 - [Converting Classes to Jupyter Widgets](#converting-classes-to-jupyter-widgets)
 - [Displaying Algorithm State](#displaying-algorithm-state)
+- [Messages](#messages)
+  - [Messages are asynchronous](#messages-are-asynchronous)
+  - [Messages are in order](#messages-are-in-order)
+  - [Send fewer, larger messages](#send-fewer-larger-messages)
 </details>
 
 # Introduction
@@ -108,3 +112,87 @@ def some_func(self):
 ```
 
 Here we are given the initial state of neighbours and the newly updated one. Were we to store the state of neighbours and compute the difference between that and the new one, we can find out which neighbour was removed. In cases like these, it may be worth requesting that a more direct `display` be added so you don't have to do this - if it's worth visualizing, it is probably worth knowing about in text, too!
+
+# Messages
+
+Sending messages between the frontend and backend gives us a lot of flexibility in terms of the functionality we can achieve, but there are a couple of things to keep in mind when using them.
+
+## Messages are asynchronous
+
+Messages are sent _asynchronously_, which can lead to unintuitive results.
+
+Consider having a function in Python that requests from the frontend something that takes a lot of time to compute, such that you don't want to synchronize the traitlet until absolutely necessary:
+
+```py
+class JupyterWidget(DOMWidget):
+    ...
+    hard_computation_number = Float(0).tag(sync=True)
+
+    def get_hard_task(self):
+        self.send({'action': 'hard-task'})
+
+        # Now use the updated value
+        print(self.hard_computation_number)
+```
+
+```ts
+class JupyterView extends widgets.DOMWidgetValue {
+    public initialize() {
+        super.initialize();
+        this.listenTo(this.model, 'msg:custom', (obj: object) => {
+            if (obj.action === 'hard-task') {
+                 this.model.set('hard_computation_number', intense_computation());
+            }
+        });
+    }
+}
+```
+
+After sending the message, because it is asynchronous, `print(self.hard_computation_number)` executes immediately, printing `0`.
+
+To get around this, we actually need to listen for the change in the value instead:
+
+```py
+from traitlets import observe
+
+class JupyterWidget(DOMWidget):
+    ...
+    hard_computation_number = Float(0).tag(sync=True)
+
+    def get_hard_task(self):
+        self.send({'action': 'hard-task'})
+
+    @observe('hard_computation_number')
+    def _on_hard_computation_number_changed(self, change):
+        print(change['new']) # Prints the right value
+```
+
+While this works, it means we can't actually do something like _return_ the changed value during the call of `get_hard_task()`. Unfortunately, there doesn't seem to be a way around this right now. If this functionality is necessary, we are forced to always update the traitlet so that it is available when we call `get_hard_task()`.
+
+## Messages are in order
+
+The good news is that messages do come in order, despite not being synchronous.
+
+## Send fewer, larger messages
+
+There is a fixed overhead for sending each message, and because they are asynchronous, mean that many messages sent close together may not arrive at the same time.
+
+For example, say you are looping through neighbouring nodes to send a highlight nodes message:
+
+```py
+for node in neighbours:
+    self.send({'action': 'highlightNode', 'nodeId': node.id})
+```
+
+The result of doing this is that nodes will be highlighted at slightly different times, as the messages come in. Instead, prefer sending one message that contains all the information needed:
+
+```py
+neighbours_to_highlight = []
+
+for node in neighbours:
+    neighbours_to_highlight.append(node.id)
+
+self.send({'action': 'highlightNodes', 'nodeIds': neighbours_to_highlight})
+```
+
+This way, all nodes highlight at the same time, and the overhead of message passing is independent of the number of neighbours.
