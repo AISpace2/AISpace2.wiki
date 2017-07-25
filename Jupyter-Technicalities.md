@@ -1,0 +1,110 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Introduction](#introduction)
+  - [Our Central Dogma](#our-central-dogma)
+- [Asynchrony](#asynchrony)
+- [Converting Classes to Jupyter Widgets](#converting-classes-to-jupyter-widgets)
+- [Displaying Algorithm State](#displaying-algorithm-state)
+</details>
+
+# Introduction
+
+Unlike many Jupyter widgets, our Jupyter widgets require bidirectional communication - not only do we pass data from Python to generate rich, interactive HTML and JavaScript output, we also use user events triggered by that output to control the running Python code. To make matters worse, we would like, to the greatest extent possible, that the existing algorithms to be untainted by visualization code and also run in the terminal with minimal changes. This necessarily creates complications, and this document goes over what those are and how we chose to solve them. Pretty much everything here has no "right" solution, but we try to cover alternatives and why our approach is better.
+
+## Our Central Dogma
+
+We want the user-facing algorithm code to be as close to pseudocode as possible. The existing code already has `display()` calls, which are intended to be used to synchronize the visualization with execution of the algorithm (in terminal, they will just print). We do not want to add visualization-specific code into the algorithms as much as possible; this will be confusing for the user. At the same time, we do not want to build in too much "magic" that may make the previous possible, but fail on the user if they do things a little differently; we prefer being explicit in these situations. Therefore, there is a tradeoff between adding more code to the algorithms versus doing magical things in the background to prevent the user from knowing the magic exists.
+
+# Asynchrony
+
+One of the things in common to all our widgets is that they allow the user to step through the algorithm, stopping after it calls `display()`. This means that our synchronous algorithms immediately become asynchronous. Were we to run this naïvely in the main thread, it would block the Jupyter kernel, never allowing us to run another cell. Worse, we wouldn't be able to send a message to the backend to unblock it, because the main thread also handles message processing! Clearly, we need to be able to run a function without blocking the main thread.
+
+The approach we have taken is to run functions in a separate thread. There are other options, like using processes or making use of generators in the algorithm, but we found this to be the solution that allows for the fewest changes. 
+
+Imagine the user enters the following inside a cell:
+
+```py
+a = BlockingDisplayable()
+a.func_that_calls_display()
+```
+
+How do we get `func_that_calls_display` to be called in another thread? We don't want to modify the contents of that function (presumably, the algorithm)! One possibility is to monkey-patch the function; that is, when `BlockingDisplayable` is created, we replace `func_that_calls_display` with another function that first launches a thread and then calls that function. This way, the above code would work. Unfortunately, if the user added more functions that we previously didn't know the names of, this wouldn't work (there are also problems if we made _all_ functions start in a new thread).
+
+Because we prefer explicit to implicit whenever possible, we use, throughout the algorithms, a decorator. The calling code is exactly the same, but the implementation looks like this:
+
+```py
+@visualize
+def func_that_calls_display():
+    ...
+```
+
+By adding that one line, we gain a lot of power. We now have a way to explicitly "monkey-patch" our function, and as long as the user adds the decorator to each of their new functions, it would work on those, too. Having to remember to add this decorator of course creates more complexity for the user, but after analyzing all the possibilities, we found this to be the clearest, most transparent way to introduce asynchrony without resorting to too many magic or hacks.
+
+The implementation of `@visualize` changes depending on the algorithm, but a basic implementation looks something like this:
+
+```py
+from threading import Thread
+from functools import partial
+
+def visualize(func):
+    def wrapper(self, *args, **kwargs):
+        self._thread = Thread(target=partial(func, self), args=args, kwargs=kwargs)
+        self._thread.start()
+    return wrapper
+```
+
+One more thing: there is actually no way to stop threads mid-execution! The intention is to generally do "cooperative threading", whereby the function that is running knows that it is run in a thread and periodically checks some flag to stop if necessary. But this would mean having a lot of extra code in the algorithm! It is somewhat possible to do this check inside each `display` call, but it still doesn't handle cases like infinite loops. In any case, currently we just ignore this issue. This indeed means that every time you run a cell, a new thread is created and never destroyed unless it happens to run to completion. We don't anticipate many performance issues using this approach, but it is a limitation of what we're doing.
+
+# Converting Classes to Jupyter Widgets
+
+Our algorithms already have a rich class hierarchy, yet we would like to be able to do this:
+
+```py
+a = AStarSearcher(search_problem)
+a.search()
+a
+```
+
+and see as output a search graph that we can interact with. However, as we found out in our [[Jupyter widget tutorial|adding-a-new-jupyter-widget]], there is quite a bit of boilerplate code that we need to add to get our widget registered within Jupyter and to establish message passing. As you may be already be tired of hearing, this adds code to our algorithm and we want to avoid that!
+
+Our initial workaround was to simply create wrapper Jupyter widgets that internally created our algorithms for us. The problem is that now you must create an instance of the wrapper, not the algorithm, and it inhibits us from calling functions directly on the internal instance.
+
+Instead, we now take advantage of the fact that all classes inherit from `Displayable`. We create a special `Displayable` for each algorithm type, which is a Jupyter widget, and set the class to inherit from this. This allows us to hide the Jupyter machinery inside the superclass, while still allowing the user to enter code like above, just like in the terminal. The tradeoff is having to switch imports when running it in the terminal to point to the catch-all `aipython.utilities.Displayable`, and add a `super().__init__()` call to ensure Jupyter sets up the widget. We decided to be very explicit and place our Jupyter-specific `Displayable`s inside the `jupyter` module.
+
+# Displaying Algorithm State
+
+As we mentioned earlier, `display()` is the only way for an algorithm to tell us that something has happened! The consequence of this is that if `display` isn't given enough information to update the visualization, there isn't much we can do. Consider if we had an algorithm where we want to display the most recently popped off neighbour:
+
+```py
+def some_func(self):
+    while True:
+        n = neighbours.pop()
+        if n.type == 'goal':
+            return
+```
+
+Since there is no `display` here, there isn't much we can do. In this case, we would have to add it:
+
+```py
+def some_func(self):
+    while True:
+        n = neighbours.pop()
+        self.display(3, "Popped off neighbour", n)
+        if n.type == 'goal':
+            return
+```
+
+Now there are also some cases where you can _deduce_ the new state, even if it isn't given explicitly. Continuing from the above example:
+
+```py
+def some_func(self):
+    self.display(3, "Neighbours:", neighbours)
+    while True:
+        n = neighbours.pop()
+        self.display(3, "Neighbours:", neighbours)
+        if n.type == 'goal':
+            return
+```
+
+Here we are given the initial state of neighbours and the newly updated one. Were we to store the state of neighbours and compute the difference between that and the new one, we can find out which neighbour was removed. In cases like these, it may be worth requesting that a more direct `display` be added so you don't have to do this - if it's worth visualizing, it is probably worth knowing about in text, too!
