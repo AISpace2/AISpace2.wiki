@@ -2,7 +2,7 @@
 <summary><strong>Table of Contents</strong></summary>
 
 - [Introduction](#introduction)
-  - [Our Central Dogma](#our-central-dogma)
+  - [Our Goal](#our-goal)
 - [Asynchrony](#asynchrony)
 - [Converting Classes to Jupyter Widgets](#converting-classes-to-jupyter-widgets)
 - [Displaying Algorithm State](#displaying-algorithm-state)
@@ -10,13 +10,16 @@
   - [Messages are asynchronous](#messages-are-asynchronous)
   - [Messages are in order](#messages-are-in-order)
   - [Send fewer, larger messages](#send-fewer-larger-messages)
+- [Linking Python models to JavaScript](#linking-python-models-to-javascript)
 </details>
 
 # Introduction
 
 Unlike many Jupyter widgets, our Jupyter widgets require bidirectional communication - not only do we pass data from Python to generate rich, interactive HTML and JavaScript output, we also use user events triggered by that output to control the running Python code. To make matters worse, we would like, to the greatest extent possible, that the existing algorithms to be untainted by visualization code and also run in the terminal with minimal changes. This necessarily creates complications, and this document goes over what those are and how we chose to solve them. Pretty much everything here has no "right" solution, but we try to cover alternatives and why our approach is better.
 
-## Our Central Dogma
+## Our Goal
+
+All the decisions we make reflect the following goal:
 
 We want the user-facing algorithm code to be as close to pseudocode as possible. The existing code already has `display()` calls, which are intended to be used to synchronize the visualization with execution of the algorithm (in terminal, they will just print). We do not want to add visualization-specific code into the algorithms as much as possible; this will be confusing for the user. At the same time, we do not want to build in too much "magic" that may make the previous possible, but fail on the user if they do things a little differently; we prefer being explicit in these situations. Therefore, there is a tradeoff between adding more code to the algorithms versus doing magical things in the background to prevent the user from knowing the magic exists.
 
@@ -196,3 +199,7 @@ self.send({'action': 'highlightNodes', 'nodeIds': neighbours_to_highlight})
 ```
 
 This way, all nodes highlight at the same time, and the overhead of message passing is independent of the number of neighbours.
+
+# Linking Python models to JavaScript
+
+While traitlets can transparently handle synchronizing numbers, strings, and dictionaries, we can't hope that it will work automatically with our custom classes and data structures. Indeed, there are situations where this might not even be desirable - for example, while it may make sense to track x and y coordinates of search nodes on the frontend, it makes less sense to store these in Python because they are visualization-specific. Instead, we can have distinct representations for both the frontend and backend by converting the model into JSON (which can be synchronized since it is just a dictionary), then reconstructing it on the other side. We can then use a unique ID to reference this model afterwards, or re-apply this synchronization process if we need to update data directly. We provide a [[JSON Bridging]] guide that shows how we apply this conversion and how it works in practice.
