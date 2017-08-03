@@ -1,3 +1,15 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Introduction](#introduction)
+- [Python Bridging](#python-bridging)
+  - [To JSON](#to-json)
+  - [What to synchronize](#what-to-synchronize)
+    - [Limitations](#limitations)
+  - [From JSON](#from-json)
+- [JavaScript Bridging](#javascript-bridging)
+</details>
+
 # Introduction
 
 One of the fundamental problems we discussed in talking about [[Jupyter Technicalities|Jupyter-Technicalities#linking-python-models-to-javascript]] is: how do we synchronize models between Python and JavaScript? As a concrete example, imagine we have a small search problem, defined in Python:
