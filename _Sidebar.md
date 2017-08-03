@@ -1,6 +1,10 @@
 - [[Home]]
 - [[Quickstart]]
 - [[Frontend Development|developing-the-frontend]]
+  - [[Webpack]]
 - [[Backend Development|developing-the-backend]]
+  - [[Jupyter Technicalities|Jupyter-Technicalities]]
+  - [[All about 'display'|All-about-display]]
 - Guides
   - [[Creating a new Jupyter widget|adding-a-new-jupyter-widget]]
+  - [[JSON-Bridging]]
