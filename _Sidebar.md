@@ -7,4 +7,4 @@
   - [[All about 'display'|All-about-display]]
 - Guides
   - [[Creating a new Jupyter widget|adding-a-new-jupyter-widget]]
-  - [[JSON-Bridging]]
+  - [[JSON Bridging|JSON-Bridging]]
