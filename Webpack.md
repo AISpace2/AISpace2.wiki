@@ -1,3 +1,16 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Introduction](#introduction)
+- [Overview](#overview)
+  - [Mini-Crash Course](#mini-crash-course)
+  - [`webpack.config.js`](#webpackconfigjs)
+  - [`webpack.common.js`](#webpackcommonjs)
+  - [`webpack.development.js`](#webpackdevelopmentjs)
+  - [`webpack.production.js`](#webpackproductionjs)
+  - [`webpack.dll.js`](#webpackdlljs)
+</details>
+
 # Introduction
 
 [webpack](https://webpack.js.org/) is a module bundler that compiles our TypeScript files, resolves imports to CSS stylesheets, and down-compiles our JavaScript code into a single file that Jupyter can use to load our widget. If you're not familiar with webpack, it can be a bit daunting to understand what's going on, but the good news is that most of the time, it works seamlessly for you behind-the-scenes. On this page, we'll go into more detail of what our webpack configuration provides, and explain some of the features we've added to make the development experience better.
