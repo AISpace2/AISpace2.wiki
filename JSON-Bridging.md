@@ -145,4 +145,4 @@ class SimpleSearchProblem {
 }
 ```
 
-Then we could take the object synchronized by our traitlet and call `SimpleSearchProblem.fromJSON(dict)` to convert it into a JavaScript class. The same caveats that applied to Python bridging apply here, namely that changes to `SimpleSearchProblem` are not synchronized unless you explicitly re-convert to JSON and [[set the traitlet|Adding-a-new-Jupyter-widget#jssrcmooviewerts-4]].
+Then we could take the object synchronized by our traitlet and call `SimpleSearchProblem.fromJSON(dict)` to convert it into a JavaScript class. The same caveats that applied to Python bridging apply here, namely that changes to `SimpleSearchProblem` are not synchronized unless you explicitly re-convert to JSON and [[set the traitlet|Adding-a-new-Jupyter-widget#setting-synchronized-variables-from-the-frontend]].
