@@ -15,7 +15,7 @@
 
 [webpack](https://webpack.js.org/) is a module bundler that compiles our TypeScript files, resolves imports to CSS stylesheets, and down-compiles our JavaScript code into a single file that Jupyter can use to load our widget. If you're not familiar with webpack, it can be a bit daunting to understand what's going on, but the good news is that most of the time, it works seamlessly for you behind-the-scenes. On this page, we'll go into more detail of what our webpack configuration provides, and explain some of the features we've added to make the development experience better.
 
-Note that you won't need to run webpack or reference these configurations directly. Instead, you should use the [[available scripts|Developing-the-Frontend#scripts]], which handles this for you and also provides various other goodies.
+Note that you won't need to run webpack or reference these configurations directly. Instead, you should use the [[available scripts|Frontend-Development#scripts]], which handles this for you and also provides various other goodies.
 
 # Overview
 
