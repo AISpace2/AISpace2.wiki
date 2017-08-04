@@ -1,8 +1,8 @@
 - [[Home]]
 - [[Quickstart]]
-- [[Frontend Development|developing-the-frontend]]
+- [[Frontend Development|Frontend-Development]]
   - [[Webpack]]
-- [[Backend Development|developing-the-backend]]
+- [[Backend Development|Backend-Development]]
   - [[Jupyter Technicalities|Jupyter-Technicalities]]
   - [[All about 'display'|All-about-display]]
 - Guides
