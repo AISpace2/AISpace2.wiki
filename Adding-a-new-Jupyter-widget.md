@@ -389,4 +389,4 @@ It's easy to forget calling `touch()` on the view, but it is required to alert J
 
 # Closing Words
 
-You've done it! You've created a Jupyter widget that can display HTML on the screen, synchronize values of variables, and send messages to and fro. With these building blocks, you are ready to create complex, interactive Jupyter widgets like those found in this project. If you want to learn more about how Jupyter widgets work in our project, consult [[Jupyter Technicalities|Jupyter-Technicalities]] for more informaiton.
+You've done it! You've created a Jupyter widget that can display HTML on the screen, synchronize values of variables, and send messages to and fro. With these building blocks, you are ready to create complex, interactive Jupyter widgets like those found in this project. If you want to learn more about how Jupyter widgets work in our project, consult [[Jupyter Technicalities|Jupyter-Technicalities]] for more information. Also see [[JSON Bridging|JSON-Bridging]] to learn how we synchronize more complex models. Have fun!
