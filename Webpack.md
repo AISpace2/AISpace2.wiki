@@ -71,6 +71,8 @@ Our webpack configuration actually outputs three files every time you run it:
 2. `index.js`, under `module.exports.main`, contains all the code for our extension. If you want to change some webpack settings, chances are you'll be changing things here.
 3. `embed.js`, under `module.exports.embeddable`, generates a small file that allows our widget to be loaded when rendered by a static notebook viewer. It is currently unused, since our module can't be embedded (it depends on a Python backend).
 
+We also use [autoprefixer](https://github.com/postcss/autoprefixer) to prefix our CSS properties, as necessary.
+
 ## `webpack.development.js`
 
 Our development configuration contains a few niceties for developers:
