@@ -1,14 +1,47 @@
-To install a development version of the extension, run the following:
+# Installation
+
+You will need up-to-date versions of Python 3.3+, [Jupyter](jupyter.org), and [node](nodejs.org) in order to install this extension for development purposes. Our tested configuration outputs:
 
 ```sh
-git clone https://github.com/aispace2/aispace2.git
-cd aispace2
-./server.sh
+python3 --version # Python 3.6.2
+pip3 --version # pip 9.0.1 from ... (python 3.6)
+node --version # v8.4.0
+jupyter --version # 4.3.0
+ipython --version # 6.1.0
 ```
 
-Note that `./server.sh` uses `pip3`. You may need to change it to use `pip` if that is not available.
+The easiest way to ensure you have these dependencies is to first install the extension locally on your computer by following the [installation instructions](https://aispace2.github.io/AISpace2/install.html), then [installing node](https://docs.npmjs.com/getting-started/installing-node).
 
-This will install the extension locally and link it to Jupyter. You will only need to do this once.
+> If you have previously followed our installation guide and installed AISpace2 locally (including if you just did it to install dependencies), you will need to _uninstall_ that version of AISpace2 before installing the development version by running `pip3 uninstall aispace2`.
+
+After cloning, to install a development version of the extension, run the following in the root directory:
+
+```sh
+pip3 install -e .
+pip3 install -r requirements-dev.txt
+jupyter nbextension install --py --symlink --sys-prefix aispace2
+jupyter nbextension enable --py widgetsnbextension
+jupyter nbextension enable --py --sys-prefix aispace2
+```
+
+The following output should be shown at the end:
+```
+Enabling notebook extension aispace2/extension...
+    - Validating: OK
+```
+
+This will install the extension locally, and link it to Jupyter. You will only need to do this once. If you are using Anaconda, or on certain configurations, you may need to use `pip` instead of `pip3`. In that case, it is crucial that `pip --version` outputs `python 3.x`, not `python 2.x`. On Windows, make sure you run these commands in the Command Prompt as an administrator.
+
+All that is left to do is to install all the dependencies for the frontend of the extension.
+
+```sh
+cd js
+npm install
+npm run build:dev
+cd ..
+```
+
+Launching Jupyter (`jupyter notebook`) and choosing a notebook from the `notebooks/` directory should now work.
 
 # Development Workflow
 
