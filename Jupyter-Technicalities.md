@@ -4,13 +4,14 @@
 - [Introduction](#introduction)
   - [Our Goal](#our-goal)
 - [Asynchrony](#asynchrony)
+  - [Waiting for the Initial Render](#waiting-for-the-initial-render)
 - [Converting Classes to Jupyter Widgets](#converting-classes-to-jupyter-widgets)
 - [Displaying Algorithm State](#displaying-algorithm-state)
 - [Messages](#messages)
   - [Messages are asynchronous](#messages-are-asynchronous)
   - [Messages are in order](#messages-are-in-order)
   - [Send fewer, larger messages](#send-fewer-larger-messages)
-- [Linking Python models to JavaScript](#linking-python-models-to-javascript)
+- [Connecting Python Models to JavaScript](#connecting-python-models-to-javascript)
 </details>
 
 # Introduction
@@ -38,7 +39,7 @@ a.func_that_calls_display()
 
 How do we get `func_that_calls_display` to be called in another thread? We don't want to modify the contents of that function (presumably, the algorithm)! One possibility is to monkey-patch the function; that is, when `BlockingDisplayable` is created, we replace `func_that_calls_display` with another function that first launches a thread and then calls that function. This way, the above code would work. Unfortunately, if the user added more functions that we previously didn't know the names of, this wouldn't work (there are also problems if we made _all_ functions start in a new thread).
 
-Because we prefer explicit to implicit whenever possible, we use, throughout the algorithms, a decorator. The calling code is exactly the same, but the implementation looks like this:
+Because we prefer explicit to implicit whenever possible, we use, throughout the algorithms, a decorator. This decorator is only necessary for functions that users _directly_ call (i.e. the function that starts the visualization). The calling code is exactly the same, but the implementation looks like this:
 
 ```py
 @visualize
@@ -62,6 +63,102 @@ def visualize(func):
 ```
 
 One more thing: there is actually no way to stop threads mid-execution! The intention is to generally do "cooperative threading", whereby the function that is running knows that it is run in a thread and periodically checks some flag to stop if necessary. But this would mean having a lot of extra code in the algorithm! It is somewhat possible to do this check inside each `display` call, but it still doesn't handle cases like infinite loops. In any case, currently we just ignore this issue. This indeed means that every time you run a cell, a new thread is created and never destroyed unless it happens to run to completion. We don't anticipate many performance issues using this approach, but it is a limitation of what we're doing.
+
+## Waiting for the Initial Render
+
+We explained above how we use the `@visualize` decorator to handle running code like this, without blocking the main thread:
+
+```py
+a = BlockingDisplayable()
+a.func_that_calls_display()
+display(a)
+```
+
+There is a bit more nuances to do this though. The problem here is that the model (`BlockingDisplayable`) and the function will be run immediately, even _before_ the corresponding view has been created and the visualization has rendered to the screen. This is true even if we swap the order of the two lines; rendering is delayed until the end of the cell. The net effect of this is that some `display` calls inside `func_that_calls_display()` are not received by the view –
+ the model and the function sent us these messages _before_ we had a view to receive them, so they are lost.
+
+What would work is to have two cells, one that creates and displays the visualization, and another that calls a function on it:
+
+```py
+a = BlockingDisplayable()
+display(a)
+```
+```py
+a.func_that_calls_display()
+```
+
+Unfortunately, this forces the user to run two cells in succession and is confusing. Ideally, we would like everything to work properly regardless if the user decides to call the function or display in a separate cell, or together.
+
+The approach we have taken to solve this is by tracking if the model has any view rendered already (remember, each model can be viewed multiple times in different cells). We do this by introducing a new traitlet in our backend:
+
+```py
+_previously_rendered = Bool(False).tag(sync=True)
+```
+
+Now inside our `visualize` decorator, we check if the function should be called immediately (if the view is already created and so will receive our messages), or if we should wait:
+
+```py
+def visualize(func):
+    """Runs a function in a background thread.
+
+    This is meant to be used as a decorator and is required for all functions called directly in Jupyter.
+    Otherwise, `display()` will block the main thread.
+
+    Args:
+        func (function): The function to run in the background.
+
+    Returns: 
+        The original function, wrapped such that it will automatically run
+        when the Jupyter widget is rendered.
+    """
+
+    def wrapper(self, *args, **kwargs):
+        if self._previously_rendered:
+            self._thread = Thread(
+                target=partial(func, self), args=args, kwargs=kwargs)
+            self._thread.start()
+        else:
+            self._queued_func = {
+                'func': partial(func, self),
+                'args': args,
+                'kwargs': kwargs
+            }
+
+    return wrapper
+```
+
+We use `partial` to ensure `self` refers to the object we expect. If the function should be queued, we store everything we need to call the function inside `_queued_func`.
+
+Now to run the queued function when the view _is_ rendered, we send the render message on the frontend, and listen for that message in the backend:
+
+```ts
+render() {
+    if (!this.model.get("_previously_rendered")) {
+        this.send({ event: "initial_render" });
+    }
+}
+```
+
+```py
+def handle_custom_msgs(self, _, content, buffers=None):
+    super().handle_custom_msgs(None, content, buffers)
+    event = content.get('event', '')
+
+    if event == 'initial_render':
+        self._previously_rendered = True
+        queued_func = getattr(self, '_queued_func', None)
+
+        if queued_func:
+            func = queued_func['func']
+            args = queued_func['args']
+            kwargs = queued_func['kwargs']
+            # Call the original function now
+            self._thread = Thread(
+                target=func, args=args, kwargs=kwargs)
+            self._thread.start()
+```
+
+By using this method, we can support the case where functions are called immediately on the model in the same cell, or when the function is called in a different cell after the model is created.
 
 # Converting Classes to Jupyter Widgets
 
@@ -200,6 +297,8 @@ self.send({'action': 'highlightNodes', 'nodeIds': neighbours_to_highlight})
 
 This way, all nodes highlight at the same time, and the overhead of message passing is independent of the number of neighbours.
 
-# Linking Python models to JavaScript
+# Connecting Python Models to JavaScript
 
-While traitlets can transparently handle synchronizing numbers, strings, and dictionaries, we can't hope that it will work automatically with our custom classes and data structures. Indeed, there are situations where this might not even be desirable - for example, while it may make sense to track x and y coordinates of search nodes on the frontend, it makes less sense to store these in Python because they are visualization-specific. Instead, we can have distinct representations for both the frontend and backend by converting the model into JSON (which can be synchronized since it is just a dictionary), then reconstructing it on the other side. We can then use a unique ID to reference this model afterwards, or re-apply this synchronization process if we need to update data directly. We provide a [[JSON Bridging]] guide that shows how we apply this conversion and how it works in practice.
+While traitlets can transparently handle synchronizing numbers, strings, and dictionaries, we can't hope that it will work automatically with our custom classes and data structures. Indeed, there are situations where this might not even be desirable - for example, while it may make sense to track x and y coordinates of search nodes on the frontend, it makes less sense to store these in Python because they are visualization-specific. 
+
+Instead, we can have distinct representations for both the frontend and backend by converting the model into JSON (which can be synchronized since it is just a dictionary), then reconstructing it on the other side. We can then use a unique ID to reference this model afterwards, or re-apply this synchronization process if we need to update data directly. We provide a [[JSON Bridging]] guide that shows how we apply this conversion and how it works in practice.
