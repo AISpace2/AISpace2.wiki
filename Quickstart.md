@@ -7,7 +7,7 @@ python3 --version # Python 3.6.2
 pip3 --version # pip 9.0.1 from ... (python 3.6)
 node --version # v8.4.0
 jupyter --version # 4.3.0
-ipython --version # 6.1.0
+ipython --version # 7.0.0
 ```
 
 The easiest way to ensure you have these dependencies is to first install the extension locally on your computer by following the [installation instructions](https://aispace2.github.io/AISpace2/install.html), then [installing node](https://docs.npmjs.com/getting-started/installing-node).
