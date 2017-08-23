@@ -46,6 +46,10 @@ Launching Jupyter (`jupyter notebook`) and choosing a notebook from the `noteboo
 # Development Workflow
 
 1. Launch Jupyter: `jupyter notebook`
-2. Recompile the frontend when changes happen: `cd js; npm run dev`
+2. Launch a watcher that recompiles your changes whenever the frontend changes: `cd js; npm run dev`
 
-During development, you do not need to refresh the page or reinstall the Jupyter extension as a result of Python changes, but you will need to restart the kernel. For front-end changes to take effect, you will need to run Webpack and refresh the page. You may run npm run dev while inside the js/ folder to start a watcher that automatically recompiles your changes. You still need to provide the refresh, however.
+During development, you do not need to refresh the page nor reinstall the Jupyter extension as a result of Python changes, but you will need to restart the kernel (_Kernel > Restart (and Clear All)_). For front-end changes to take effect, you will need to wait for Webpack to finish recompiling, then refresh the page.
+
+# Additional Information
+
+Check out the tutorials on [custom widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html) and [low level widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Low%20Level.html) first, then check out our sidebar for more information.
