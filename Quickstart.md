@@ -1,3 +1,11 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Installation](#installation)
+- [Development Workflow](#development-workflow)
+- [Additional Information](#additional-information)
+</details>
+
 # Installation
 
 You will need up-to-date versions of Python 3.3+, [Jupyter](jupyter.org), and [node](nodejs.org) in order to install this extension for development purposes. Our tested configuration outputs:
