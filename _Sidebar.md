@@ -1,5 +1,5 @@
 - [[Home]]
-- [[Quickstart]]
+- [[Quick Start]]
 - [[Frontend Development|Frontend-Development]]
   - [[Webpack]]
 - [[Backend Development|Backend-Development]]
