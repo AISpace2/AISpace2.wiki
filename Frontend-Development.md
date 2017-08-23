@@ -1,23 +1,16 @@
-# Introduction
+# Quick Start
+Install [node](https://nodejs.org), `cd` to the `js/` directory and run `npm install`.
 
-We'll go over what technologies we use on the front-end, how our build process works, and tools we use to keep our code tidy.
 
 # Technologies
 
-All our front-end code uses [TypeScript](http://www.typescriptlang.org/), a typed superset of JavaScript. Even though Jupyter widgets are based on [Backbone](backbonejs.org), we use [Vue](https://vuejs.org/) as much as possible. The reasoning for this is two-fold: one, Vue works better with the highly interactive visualizations that we are building, and two, the visualization layer is intended to be agnostic to what lies underneath. Jupyter Lab, which is coming out eventually, doesn't use Backbone, so it doesn't make sense to glue our application to that.
+All our front-end code uses [TypeScript](http://www.typescriptlang.org/), a typed superset of JavaScript. Even though Jupyter widgets are based on [Backbone](http://backbonejs.org), we use [Vue](https://vuejs.org/) for all our visualizations. The reasoning for this is two-fold: first, Vue works better for the highly interactive visualizations we are building; and secondly, the visualization layer is intended to be agnostic to what lies underneath. [Jupyter Lab](https://github.com/jupyterlab/jupyterlab), which is coming out eventually, doesn't use Backbone, so we chose to not glue our application to it.
 
 # Tools
 
-We use [Babel](https://babeljs.io/) to allow us to use cutting-edge JavaScript features, [TSLint](https://palantir.github.io/tslint/) to lint our code, and [prettier](prettier.io) for code formatting.
+We use [Babel](https://babeljs.io/) to allow us to use cutting-edge JavaScript features, [TSLint](https://palantir.github.io/tslint/) to lint our code, [Prettier](https://prettier.io) for code formatting, and [Webpack](https://webpack.js.org/) to tie everything together (see our [[Webpack setup|Webpack]]).
 
-# Build Process
-
-```
-cd js
-npm install
-npm run dev # watches and recompiles your code. Lint built in.
-npm run format # formats your code
-```
+Note that at the time of this writing, Prettier [does _not_ support formatting of `.vue` files](https://github.com/prettier/prettier/issues/2097). Some editor plugins for prettier, such as the one for Atom, do support this indirectly.
 
 # Scripts
 
@@ -30,3 +23,10 @@ You can run the following by going into the `js/` directory and running `npm run
 |`build:dev`|Builds a development version of the extension, then exits. You should generally use `dev` for development instead.|
 |`build:dev-dll`|Builds [[DLLs|Webpack#webpackdlljs]]. You won't need to run this yourself; it is only used during development, and is run before `dev` or `build:dev`.|
 |`build:prod`|Builds a production version of the extension, then exits. This is run automatically for you if you follow the [release procedure](https://github.com/aispace2/aispace2/blob/master/RELEASE.md).|
+
+Your development process will generally look like this:
+```sh
+npm run dev # watches and recompiles your code. Lint built in.
+npm run format # formats your code before committing
+npx tslint --project . --fix # optional, but can help fix some lint errors automatically
+```
