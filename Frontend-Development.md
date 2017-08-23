@@ -1,3 +1,12 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Quick Start](#quick-start)
+- [Technologies](#technologies)
+- [Tools](#tools)
+- [Scripts](#scripts)
+</details>
+
 # Quick Start
 Install [node](https://nodejs.org), `cd` to the `js/` directory and run `npm install`.
 
