@@ -2,13 +2,21 @@
 <summary><strong>Table of Contents</strong></summary>
 
 - [Quick Start](#quick-start)
+- [Workflow](#workflow)
 - [Technologies](#technologies)
 - [Tools](#tools)
 - [Scripts](#scripts)
+- [Upgrading](#upgrading)
 </details>
 
 # Quick Start
 Install [node](https://nodejs.org), `cd` to the `js/` directory and run `npm install`.
+
+# Workflow
+
+You should run `npm run dev` inside the `js/` directory. As you change your frontend files, it will automatically recompile your changes. This includes changes to HTML and CSS.
+
+For these changes to take effect, you will need to refresh the page when viewing the notebook. Check your console regularly to make sure no errors are being emitted and preventing compilation.
 
 
 # Technologies
@@ -39,3 +47,7 @@ npm run dev # watches and recompiles your code. Lint built in.
 npm run format # formats your code before committing
 npx tslint --project . --fix # optional, but can help fix some lint errors automatically
 ```
+
+# Upgrading
+
+You can update all frontend dependencies by executing `npm upgrade` in the `js/` directory. However, due to the version ranges specified inside `package.json`, some outdated dependencies might not be upgraded. You can verify this by running `npm outdated` and seeing if there is any output. If so, you can choose to upgrade anyways by running `npm install package_name_here@latest` for each package and confirming everything still works as you expect. This will automatically update `package.json` for you to point to the latest versions.
