@@ -10,7 +10,7 @@
 
 # Quick Start
 
-Follow the instructions [[here|Quickstart#installation]] to get set up.
+Follow the instructions [[here|Quick Start#installation]] to get set up.
 
 # Dev Workflow
 
