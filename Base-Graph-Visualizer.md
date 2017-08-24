@@ -1,3 +1,12 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Introduction](#introduction)
+- [Common Functionality](#common-functionality)
+- [Custom Nodes](#custom-nodes)
+- [Custom Edges](#custom-edges)
+</details>
+
 # Introduction
 
 Most of the visualizations in AISpace2 are based around a graph, so we introduced `GraphVisualizerBase`, a Vue component that makes creating custom graph visualizations easier. One of the problems we wanted to solve in creating `GraphVisualizerBase` was to make it flexible enough to support different node and edge types - each of which may have it's unique colour, hover effects, and text - while reducing the amount of duplicated code each visualizer has to implement.
