@@ -21,7 +21,7 @@ For these changes to take effect, you will need to refresh the page when viewing
 
 # Technologies
 
-All our front-end code uses [TypeScript](http://www.typescriptlang.org/), a typed superset of JavaScript. Even though Jupyter widgets are based on [Backbone](http://backbonejs.org), we use [Vue](https://vuejs.org/) for all our visualizations. The reasoning for this is two-fold: first, Vue works better for the highly interactive visualizations we are building; and secondly, the visualization layer is intended to be agnostic to what lies underneath. [Jupyter Lab](https://github.com/jupyterlab/jupyterlab), which is coming out eventually, doesn't use Backbone, so we chose to not glue our application to it.
+All our front-end code uses [TypeScript](http://www.typescriptlang.org/), a typed superset of JavaScript. Even though Jupyter widgets are based on [Backbone](http://backbonejs.org), we use [Vue](https://vuejs.org/) for all our visualizations. The reasoning for this is two-fold: first, Vue works better for the highly interactive visualizations we are building; and secondly, the visualization layer is intended to be agnostic to what lies underneath. [Jupyter Lab](https://github.com/jupyterlab/jupyterlab), which is coming out eventually, doesn't use Backbone, so we chose to not glue our application to it. Another gotcha is that we piggyback off of [Bootstrap](http://getbootstrap.com/) for some styling (which is used by Jupyter Notebook currently), but Bootstrap is not going to be used in Jupyter Lab.
 
 # Tools
 
