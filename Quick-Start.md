@@ -8,7 +8,7 @@
 
 # Installation
 
-You will need up-to-date versions of Python 3.3+, [Jupyter](jupyter.org), and [node](nodejs.org) in order to install this extension for development purposes. Our tested configuration outputs:
+You will need up-to-date versions of Python 3.3+, [Jupyter](https://jupyter.org), and [node](https://nodejs.org) in order to install this extension for development purposes. Our tested configuration outputs:
 
 ```sh
 python3 --version # Python 3.6.2
