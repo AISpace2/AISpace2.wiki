@@ -1,6 +1,7 @@
 - [[Home]]
 - [[Quick Start]]
 - [[Frontend Development|Frontend-Development]]
+  - [[Base Graph Visualizer|Base-Graph-Visualizer]]
   - [[Webpack]]
 - [[Backend Development|Backend-Development]]
   - [[Jupyter Technicalities|Jupyter-Technicalities]]
