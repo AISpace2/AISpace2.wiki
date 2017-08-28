@@ -20,10 +20,15 @@ ipython --version # 7.0.0
 
 The easiest way to ensure you have these dependencies is to first install the extension locally on your computer by following the [installation instructions](https://aispace2.github.io/AISpace2/install.html), then [installing node](https://docs.npmjs.com/getting-started/installing-node).
 
-> If you have previously followed our installation guide and installed AISpace2 locally (including if you just did it to install dependencies), you will need to _uninstall_ that version of AISpace2 before installing the development version by running `pip3 uninstall aispace2`.
+> If you have previously followed our installation guide and installed AISpace2 locally (including if you just did it to install dependencies), you will need to _uninstall_ that version of AISpace2 before installing the development version by running
+> ```
+> jupyter nbextension disable aispace2 --user --py
+> jupyter nbextension uninstall aispace2 --user --py
+> pip3 uninstall aispace2
+> ```
+> If, after running through the development installation instructions below, you find that your changes aren't propagating, it is probably because it is picking up the previously installed version of AISpace2. To reset the list of installed extensions, you can run `jupyter nbextension list`, note the config dirs, and edit `notebook.json` in each one so the `load_extension` object is empty.
 
 After cloning, to install a development version of the extension, run the following in the root directory:
-
 ```sh
 pip3 install -e .
 pip3 install -r requirements-dev.txt
