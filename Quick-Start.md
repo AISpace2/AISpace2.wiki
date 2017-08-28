@@ -63,6 +63,6 @@ Launching Jupyter (`jupyter notebook`) and choosing a notebook from the `noteboo
 
 During development, you do not need to refresh the page nor reinstall the Jupyter extension as a result of Python changes, but you will need to restart the kernel (_Kernel > Restart (and Clear All)_). For front-end changes to take effect, you will need to wait for Webpack to finish recompiling, then refresh the page.
 
-# Additional Information
+# Next Steps
 
-Check out the tutorials on [custom widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html) and [low level widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Low%20Level.html) first, then check out our sidebar for more information.
+Check out the official tutorials on [custom widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html) and [low level widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Low%20Level.html) first, then check out our sidebar for more information.
