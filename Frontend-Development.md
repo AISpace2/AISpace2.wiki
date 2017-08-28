@@ -7,6 +7,7 @@
 - [Tools](#tools)
 - [Scripts](#scripts)
 - [Upgrading](#upgrading)
+- [Analytics Tracking](#analytics-tracking)
 </details>
 
 # Quick Start
@@ -51,3 +52,9 @@ npx tslint --project . --fix # optional, but can help fix some lint errors autom
 # Upgrading
 
 You can update all frontend dependencies by executing `npm upgrade` in the `js/` directory. However, due to the version ranges specified inside `package.json`, some outdated dependencies might not be upgraded. You can verify this by running `npm outdated` and seeing if there is any output. If so, you can choose to upgrade anyways by running `npm install package_name_here@latest` for each package and confirming everything still works as you expect. This will automatically update `package.json` for you to point to the latest versions.
+
+# Analytics Tracking
+
+We have very basic analytics tracking enabled, powered by Google Analytics. It currently tracks which visualizations people use, and the controls they use for each one. This information will help us understand which tools are useful and where we can improve.
+
+You can substitute your own tracking key by editing `js/src/index.ts`. You may also want to do this for the pages hosted on the `gh-pages` branch. Note that analytics are disabled during development by default.
