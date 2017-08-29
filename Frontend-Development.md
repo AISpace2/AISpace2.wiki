@@ -8,6 +8,7 @@
 - [Scripts](#scripts)
 - [Upgrading](#upgrading)
 - [Analytics Tracking](#analytics-tracking)
+- [Troubleshooting](#troubleshooting)
 </details>
 
 # Quick Start
@@ -58,3 +59,31 @@ You can update all frontend dependencies by executing `npm upgrade` in the `js/`
 We have very basic analytics tracking enabled, powered by Google Analytics. It currently tracks which visualizations people use, and the controls they use for each one. This information will help us understand which tools are useful and where we can improve.
 
 You can substitute your own tracking key by editing `js/src/index.ts`. You may also want to do this for the pages hosted on the `gh-pages` branch. Note that analytics are disabled during development by default.
+
+# Troubleshooting
+
+Sometimes you may find that your changes aren't propagating, even after restarting Jupyter, refreshing the page, clearing the cache and making sure no errors were thrown during compilation. This is probably because Jupyter is picking up the previously installed version of AISpace2, instead of your development version. To reset the list of installed extensions, you can run `jupyter nbextension list`, note the config dirs, and edit `notebook.json` in each one so the `load_extension` object is empty.
+
+For example, if you get the following output:
+
+```
+Known nbextensions:
+  config dir: ~/.jupyter/nbconfig
+    notebook section
+      jupyter-js-widgets/extension  enabled
+      - Validating: OK
+  config dir: path/to/python/jupyter/nbconfig
+    notebook section
+      aispace2/extension  enabled
+      - Validating: OK
+```
+
+Then you can edit `~/.jupyter/nbconfig/notebook.json` and `path/to/python/jupyter/nbconfig/notebook.json` to look like
+
+```json
+{
+  "load_extensions": {}
+}
+```
+
+After that, you should uninstall AISpace2 by executing `pip3 uninstall aispace2` (and perhaps `pip uninstall aispace2` in case you accidentally installed it under Python 2), then re-run the installation procedure. Hopefully your changes are picked up then! 
