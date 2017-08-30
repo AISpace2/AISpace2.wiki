@@ -31,7 +31,7 @@ All nodes are automatically wrapped inside `GraphNodeContainer`, which handles a
 In order to render your nodes, simply nest it under the slot named `node`:
 
 ```html
-<GraphVisualizerBase :graph="" :layout="" ...>
+<GraphVisualizerBase :graph="..." :layout="..." ...>
     <template slot="node" scope="props">
         <ellipse cx="0" cy="0" rx="20" ry="10" fill="white"></ellipse>
     </template>
@@ -49,7 +49,7 @@ The `scope="props"` line assigns all the properties passed to the slot to an obj
 This would indicate the node slot has `props.node`, and `props.hover`. We can use these props for any purpose: for example, if we wanted to change the fill to black when hovered on, we could use:
 
 ```html
-<GraphVisualizerBase :graph="" :layout="" ...>
+<GraphVisualizerBase :graph="..." :layout="..." ...>
     <template slot="node" scope="props">
         <ellipse cx="0" cy="0" rx="20" ry="10" :fill="props.hover ? 'black' :'white'"></ellipse>
     </template>
@@ -63,7 +63,7 @@ By combining slots with your choice of props, you can see how you can quickly cr
 Rendering edges is much the same as rendering nodes, but edges are not positioned automatically - instead, they are given x and y positions, representing the centre of the source and target node.
 
 ```html
-<GraphVisualizerBase :graph="" :layout="" ...>
+<GraphVisualizerBase :graph="..." :layout="..." ...>
     <!-- ... your node slot -->
     <template slot="edge" scope="props">
         <line :x1="props.x1" :x2="props.x2" :y1="props.y1" :y2="props.y2" stroke="black"></line>
