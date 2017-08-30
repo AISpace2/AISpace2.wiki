@@ -267,7 +267,7 @@ class JupyterWidget(DOMWidget):
         print(change['new']) # Prints the right value
 ```
 
-While this works, it means we can't actually do something like _return_ the changed value during the call of `get_hard_task()`. Unfortunately, there doesn't seem to be a way around this right now. If this functionality is necessary, we are forced to always update the traitlet so that it is available when we call `get_hard_task()`.
+While this works, it means we can't actually do something like _return_ the changed value during the call of `get_hard_task()`. Unfortunately, there doesn't seem to be a way around this right now. If this functionality is necessary, we are forced to always update the traitlet so that it is available when we call `get_hard_task()` (this is what we do to synchronize the graph in the builder applets).
 
 ## Messages are in order
 
