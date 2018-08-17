@@ -24,6 +24,17 @@ Most of the visualizations in AISpace2 are based around a graph, so we introduce
 
 Having the graph visualizer lay out nodes for you is very powerful, because it allows you to throw any graph into it and have it render nicely. All you have to do is pass in a `GraphLayout` object to specify what layout method you'd like to use. It also allows for seamless re-positioning of the graph whenever the window width shrinks, or the graph is resized to make it taller.
 
+# Legend
+Labels can be added into the `labelDictionary.ts` then passed into the vue file of the graph. For example, for searchVisualizer's graph. The details of implementing (using search as an example) will be described in the next few paragraphs.
+
+In `labelDictionary.ts`, first add the applied color's hex into the COLOR object. Then add search's labels and their corresponding colours in label.search as key-value pair: label text as key and color as value. Note that the vue file will read the label text and colors separately as two arrays, assuming they match in order. Hence keeping the data structure as a dictionary/object is more of a code organization than for implementing requirement. Thus, to actually let the graph's vue file read, export the keys and values separately as demonstrated in '`labelDictionary.ts` file. 
+
+In `SearchVisualizer.ts`, all we need to do is to pass in the exported keys and values of the label into vue file for displaying. This can be achieved by simplying importing the exported keys and values from labelDictionary and add them in render()'s SearchVisualizer.vue's constructor with legendText and legendColor as keys.
+
+In `SearchVisualizer.vue`, we accept the label input by simple adding two class properties - legendText and legendColor, both are string array. Pass the two variables in GraphVisualizerBase in the template as such
+`<GraphVisualizerBase :legendColor="legendColor" :legendText="legendText">`
+And you got a label.
+
 # Custom Nodes
 
 All nodes are automatically wrapped inside `GraphNodeContainer`, which handles and generates mouse events like "mousedown", "click", or "dragstart", and also completely handles the positioning of each node. What this means is that your node components do not have to worry about positioning themselves. However, you may need to shift the node's origin to its centre, relative to its own coordinate system, since node positions indicate the centre of where the node should be placed.
