@@ -63,7 +63,7 @@ ipython --version # 7.0.0
  ```sh
  jupyter labextension install js.
  ```
- and launch Jupiter by running 'jupyter notebook'. 
+ and launch Jupiter Lab by running 'jupyter lab'. 
 
 # Development Workflow
 
