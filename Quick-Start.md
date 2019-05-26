@@ -59,6 +59,12 @@ ipython --version # 7.0.0
 
 4. Launch Jupyter: running `jupyter notebook` and choosing a notebook from the `notebooks/` directory should now work! The extension is now installed and ready for development!
 
+5. If you are using Jupiter Lab, also run:
+ ```sh
+ jupyter labextension install js.
+ ```
+ and launch Jupiter by running 'jupyter notebook'. 
+
 # Development Workflow
 
 1. Launch Jupyter: `jupyter notebook`
