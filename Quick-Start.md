@@ -54,6 +54,7 @@ ipython --version # 7.0.0
     cd js
     npm install
     npm run build:dev
+    npm run update-lab-extension
     cd ..
     ```
 
