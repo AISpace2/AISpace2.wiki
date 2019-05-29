@@ -55,8 +55,7 @@ ipython --version # 7.0.0
     npm install
     npm run build:dev
     npm run update-lab-extension
-    cd ..
-    jupyter labextension install js
+    jupyter labextension install
     ```
 
 4. Launch Jupyter: running `jupyter notebook` or `jupyter lab` and choosing a notebook from the `notebooks/` directory should now work! The extension is now installed and ready for development!
