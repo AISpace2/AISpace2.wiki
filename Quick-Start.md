@@ -38,6 +38,7 @@ ipython --version # 7.0.0
     jupyter nbextension install --py --symlink --sys-prefix aispace2
     jupyter nbextension enable --py widgetsnbextension
     jupyter nbextension enable --py --sys-prefix aispace2
+    jupyter labextension install @jupyter-widgets/jupyterlab-manager
     ```
 
     The following output should be shown at the end:
