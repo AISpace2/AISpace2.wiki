@@ -20,8 +20,6 @@ ipython --version # 7.0.0
 
 > If you've installed the non-development version of AISpace2 already (by following the [installation guide](https://aispace2.github.io/AISpace2/install.html)), then you will have everything you need except [Node.js](https://docs.npmjs.com/getting-started/installing-node). However, you will need to _uninstall_ that version of AISpace2 before installing the development version by running
 > ```
-> jupyter nbextension disable aispace2 --user --py
-> jupyter nbextension uninstall aispace2 --user --py
 > pip3 uninstall aispace2
 > ```
 
@@ -35,16 +33,12 @@ ipython --version # 7.0.0
     ```sh
     pip3 install -e .
     pip3 install -r requirements-dev.txt
-    jupyter nbextension install --py --symlink --sys-prefix aispace2
-    jupyter nbextension enable --py widgetsnbextension
-    jupyter nbextension enable --py --sys-prefix aispace2
     jupyter labextension install @jupyter-widgets/jupyterlab-manager
     ```
 
     The following output should be shown at the end:
     ```
-    Enabling notebook extension aispace2/extension...
-        - Validating: OK
+    ✨  Done in xx.xxs.
     ```
 
     This installs the extension locally, and links it to Jupyter. You will only need to do this once. If you are using Anaconda, or on certain configurations, you may need to use `pip` instead of `pip3`. In that case, it is crucial that `pip --version` outputs `python 3.x`, not `python 2.x`. On Windows, make sure you run these commands in the Command Prompt as an administrator.
