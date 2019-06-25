@@ -16,7 +16,9 @@ Install [node](https://nodejs.org), `cd` to the `js/` directory and run `npm ins
 
 # Workflow
 
-You should run `npm run dev` inside the `js/` directory. As you change your frontend files, it will automatically recompile your changes. This includes changes to HTML and CSS.
+You should launch Jupyter Lab with `jupyter lab --watch` to activate the watcher for jupyter lab.
+
+You should also run `npm run update-lab-extension` inside the `js/` directory whenever you changed your frontend code. 
 
 For these changes to take effect, you will need to refresh the page when viewing the notebook. Check your console regularly to make sure no errors are being emitted and preventing compilation.
 
@@ -37,17 +39,17 @@ You can run the following by going into the `js/` directory and running `npm run
 
 |Name|Description|
 |------|-----------|
-|`dev` |Runs continuously in development mode, automatically rebuilding whenever your files change.|
+|`dev` |Runs continuously in development mode, automatically rebuilding whenever your files change. (Only works with Jupyter Notebook)|
 |`format`|Formats HTML, CSS, JavaScript and TypeScript code in the front-end. You should run this before committing. This does not format `.vue` files yet.|
 |`build:dev`|Builds a development version of the extension, then exits. You should generally use `dev` for development instead.|
 |`build:dev-dll`|Builds [[DLLs|Webpack#webpackdlljs]]. You won't need to run this yourself; it is only used during development, and is run before `dev` or `build:dev`.|
 |`build:prod`|Builds a production version of the extension, then exits. This is run automatically for you if you follow the [release procedure](https://github.com/aispace2/aispace2/blob/master/RELEASE.md).|
+|`update-lab-extension`|Compiles and updates the extension for Jupyter Lab.|
 
 Your development process will generally look like this:
 ```sh
-npm run dev # watches and recompiles your code. Lint built in.
-npm run format # formats your code before committing
-npx tslint --project . --fix # optional, but can help fix some lint errors automatically
+npm run update-lab-extension # Run this every time when you make some changes in frontend code.
+jupyter lab --watch          # Launches Jupyter Lab with watcher.
 ```
 
 # Upgrading
