@@ -54,7 +54,7 @@ ipython --version # 7.0.0
     cd ..
     ```
 
-4. Launch Jupyter: running `jupyter notebook` or `jupyter lab` and choosing a notebook from the `notebooks/` directory should now work! The extension is now installed and ready for development!
+4. Launch JupyterLab: running `jupyter lab` and choosing a notebook from the `./notebooks/` directory should now work! The extension is now installed and ready for development!
 
 # Development Workflow
 
