@@ -14,7 +14,7 @@ Follow the instructions [[here|Quick Start#installation]] to get set up.
 
 # Dev Workflow
 
-Because you installed AISpace2 with the editable option (that's what the `-e` flag you used when installing with `pip` was for), you will not need to reinstall the extension every time you make changes to it. Instead, for your Python changes to take place inside Jupyter, all you have to do is restart the kernel (_Kernel > Reset ..._ within the notebook), or restart Jupyter. After doing so, all the changes you make should take effect. If it doesn't, try restarting Jupyter, refreshing the page, or uninstalling the extension and following the installation procedure again.
+Because you installed AISpace2 with the editable option (that's what the `-e` flag you used when installing with `pip` was for), you will not need to reinstall the extension every time you make changes to it. Instead, for your Python changes to take place inside Jupyter, all you have to do is restart the kernel, or restart Jupyter. After doing so, all the changes you make should take effect. If it doesn't, try restarting Jupyter, refreshing the page, or uninstalling the extension and following the installation procedure again.
 
 # Structure
 
