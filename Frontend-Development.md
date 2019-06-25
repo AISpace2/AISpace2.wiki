@@ -1,7 +1,6 @@
 <details>
 <summary><strong>Table of Contents</strong></summary>
 
-- [Quick Start](#quick-start)
 - [Workflow](#workflow)
 - [Technologies](#technologies)
 - [Tools](#tools)
@@ -10,9 +9,6 @@
 - [Analytics Tracking](#analytics-tracking)
 - [Troubleshooting](#troubleshooting)
 </details>
-
-# Quick Start
-Install [node](https://nodejs.org), `cd` to the `js/` directory and run `npm install`.
 
 # Workflow
 
