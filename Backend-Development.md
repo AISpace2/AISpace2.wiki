@@ -32,7 +32,7 @@ in the root directory. You should do this before committing.
 
 # Upgrading
 
-You should test this widget on new versions of Jupyter Notebook as they are released (and we hope that this extension will work with JupyterLab someday).
+You should test this widget on new versions of JupyterLab as they are released.
 
 The main Python dependency is that of `ipywidgets`, which you can upgrade by running `pip3 install ipywidgets --upgrade` in the terminal. The dependency requirements for each user are listed in `setup.py`:
 
