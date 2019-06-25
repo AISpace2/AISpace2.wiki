@@ -62,27 +62,25 @@ You can substitute your own tracking key by editing `js/src/index.ts`. You may a
 
 # Troubleshooting
 
-Sometimes you may find that your changes aren't propagating, even after restarting Jupyter, refreshing the page, clearing the cache and making sure no errors were thrown during compilation. This is probably because Jupyter is picking up the previously installed version of AISpace2, instead of your development version. To reset the list of installed extensions, you can run `jupyter nbextension list`, note the config dirs, and edit `notebook.json` in each one so the `load_extension` object is empty.
+Sometimes you may find that your changes aren't propagating, even after restarting Jupyter, refreshing the page, clearing the cache and making sure no errors were thrown during compilation. This is probably because Jupyter is picking up the previously installed version of AISpace2, instead of your development version. To reset the list of installed extensions, you can run `jupyter labextension list`, note the app dirs, and edit `build_config.json` in settings folder.
 
 For example, if you get the following output:
 
 ```
-Known nbextensions:
-  config dir: ~/.jupyter/nbconfig
-    notebook section
-      jupyter-js-widgets/extension  enabled
-      - Validating: OK
-  config dir: path/to/python/jupyter/nbconfig
-    notebook section
-      aispace2/extension  enabled
-      - Validating: OK
+Known labextensions:
+   app dir: /anaconda3/share/jupyter/lab
+        @jupyter-widgets/jupyterlab-manager v0.38.1  enabled  OK
+        aispace2 v0.6.9  enabled  OK*
+
+   local extensions:
+        aispace2: /Path/To/File/AISpace2/js
 ```
 
-Then you can edit `~/.jupyter/nbconfig/notebook.json` and `path/to/python/jupyter/nbconfig/notebook.json` to look like
+Then you can edit `/anaconda3/share/jupyter/lab/settings/build_config.json`
 
 ```json
 {
-  "load_extensions": {}
+  "local_extensions": {}
 }
 ```
 
