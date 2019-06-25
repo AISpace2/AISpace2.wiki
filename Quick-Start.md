@@ -58,7 +58,7 @@ ipython --version # 7.0.0
 
 # Change the Code
 
-During development, you do not need to refresh the page nor reinstall the Jupyter extension as a result of Python changes, but you will need to restart the kernel (_Kernel > Restart (and Clear All)_). For frontend changes to take effect, you will need to wait for Webpack to finish recompiling: running `npm update-lab-extension` and then jupyter labextension install in `./js` directory. After recompiling, you need to refresh the page.
+During development, you do not need to refresh the page nor reinstall the Jupyter extension as a result of Python changes, but you will need to restart the kernel (you can use the button in the toolbar at the top of the interface to restart the kernel). For frontend changes to take effect, you will need to wait for Webpack to finish recompiling: running `npm update-lab-extension` and then jupyter labextension install in `./js` directory. After recompiling, you need to refresh the page.
 
 # Next Steps
 
