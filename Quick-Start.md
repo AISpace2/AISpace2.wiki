@@ -60,7 +60,7 @@ ipython --version # 7.0.0
 
 Before you develop, you need to launch the JupyterLab with a watcher: `jupyter lab --watch`. This watcher will automatically recompile the frontend code when there is any update.
 
-You will need to run `npm update-lab-extension` in ./js directory whenever you changed the code.
+You will need to run `npm update-lab-extension` in `./js` directory whenever you changed the code.
 
 During development, you do not need to refresh the page nor reinstall the Jupyter extension as a result of Python changes, but you will need to restart the kernel (_Kernel > Restart (and Clear All)_). For front-end changes to take effect, you will need to wait for Webpack to finish recompiling, then refresh the page.
 
