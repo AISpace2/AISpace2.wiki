@@ -1,7 +1,6 @@
 <details>
 <summary><strong>Table of Contents</strong></summary>
 
-- [Workflow](#workflow)
 - [Technologies](#technologies)
 - [Tools](#tools)
 - [Scripts](#scripts)
@@ -9,15 +8,6 @@
 - [Analytics Tracking](#analytics-tracking)
 - [Troubleshooting](#troubleshooting)
 </details>
-
-# Workflow
-
-You should launch Jupyter Lab with `jupyter lab --watch` to activate the watcher for jupyter lab.
-
-You should also run `npm run update-lab-extension` inside the `js/` directory whenever you changed your frontend code. 
-
-For these changes to take effect, you will need to refresh the page when viewing the notebook. Check your console regularly to make sure no errors are being emitted and preventing compilation.
-
 
 # Technologies
 
@@ -41,12 +31,6 @@ You can run the following by going into the `js/` directory and running `npm run
 |`build:dev-dll`|Builds [DLLs](Webpack#webpackdlljs). You won't need to run this yourself; it is only used during development, and is run before `dev` or `build:dev`.|
 |`build:prod`|Builds a production version of the extension, then exits. This is run automatically for you if you follow the [release procedure](https://github.com/aispace2/aispace2/blob/master/RELEASE.md).|
 |`update-lab-extension`|Compiles and updates the extension for Jupyter Lab.|
-
-Your development process will generally look like this:
-```sh
-npm run update-lab-extension # Run this every time when you make some changes in frontend code.
-jupyter lab --watch          # Launches Jupyter Lab with watcher.
-```
 
 # Upgrading
 
