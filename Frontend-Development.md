@@ -31,6 +31,7 @@ You can run the following by going into the `js/` directory and running `npm run
 |`build:dev-dll`|Builds [DLLs](Webpack#webpackdlljs). You won't need to run this yourself; it is only used during development, and is run before `dev` or `build:dev`.|
 |`build:prod`|Builds a production version of the extension, then exits. This is run automatically for you if you follow the [release procedure](https://github.com/aispace2/aispace2/blob/master/RELEASE.md).|
 |`update-lab-extension`|Compiles and updates the extension for Jupyter Lab.|
+|`watch`|Compiles and updates the extension for Jupyter Lab automatically if you change any file in `./src` directory.|
 
 # Upgrading
 
