@@ -35,6 +35,7 @@ ipython --version # 7.0.0
     pip3 install -r requirements-dev.txt
     jupyter labextension install @jupyter-widgets/jupyterlab-manager
     ```
+    Notice: you might need an older version of jupyter-widgets. See instructions [here](https://github.com/jupyter-widgets/ipywidgets/tree/master/packages/jupyterlab-manager).
 
     The following output should be shown at the end:
     ```
