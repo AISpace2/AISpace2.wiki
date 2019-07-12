@@ -15,6 +15,7 @@ python3 --version # Python 3.6.2
 pip3 --version # pip 9.0.1 from ... (python 3.6)
 node --version # v8.4.0
 jupyter --version # 4.3.0
+jupyterlab --version # 0.35.0 (This can be installed using "pip install jupyterlab==0.3.50")
 ipython --version # 7.0.0
 ```
 
