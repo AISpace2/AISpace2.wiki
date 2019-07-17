@@ -2,8 +2,8 @@
 <summary><strong>Table of Contents</strong></summary>
 
 - [Installation](#installation)
-- [Development Workflow](#development-workflow)
-- [Additional Information](#additional-information)
+- [Change the Code](#change-the-code)
+- [Next Steps](#next-steps)
 </details>
 
 # Installation
