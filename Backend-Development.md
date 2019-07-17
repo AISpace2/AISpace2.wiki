@@ -30,7 +30,7 @@ We follow [Google's Python Style Guide](https://google.github.io/styleguide/pygu
 
 in the root directory. You should do this before committing.
 
-The developers who work on this app change every year so we encourage lots of explicit comments!
+**The developers who work on this app change every year so we encourage lots of explicit comments!**
 
 # Upgrading
 
