@@ -67,3 +67,15 @@ For frontend changes to take effect, you will need to wait for Webpack to finish
 # Next Steps
 
 Check out the official tutorials on [custom widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html) and [low level widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Low%20Level.html) first, then check out our sidebar for more information.
+
+# Debugging
+
+To debug the front-end we suggest printing out what you want to examine (console.log(<input>) or window.alert(<input>)). We currently don't have a way to debug to back-end but to debug the notebook code (lines of code inside of a Jupyter notebook cell), we suggest ipdb
+
+Install ipdb via: 
+"pip install ipdb"
+
+Usage:
+import ipdb at the top of the notebook cell then insert "ipdb.set_trace()" before the line you'd like to debug
+
+For executing line by line use "n" and for step into a function use "s" and to exit from debugging prompt use "c".
