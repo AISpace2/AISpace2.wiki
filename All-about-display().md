@@ -58,7 +58,7 @@ You can see how this can break easy, especially with more arguments:
 self.display(3, "Added arc", arc, "to make the frontier", frontier, "with lowest cost", frontier.lowest_cost())
 ```
 
-For more information examples, see [here](https://aispace2.github.io/AISpace2/tutorial.html#tutorial-faq-what-how-display)
+For more information examples, see [here](https://aispace2.github.io/AISpace2/tutorial.html#tutorial-faq-what-how-display).
 
 # Blocking
 
