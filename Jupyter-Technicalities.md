@@ -26,7 +26,7 @@ We want the user-facing algorithm code to be as close to pseudocode as possible.
 
 # Asynchrony
 
-One of the things in common to all our widgets is that they allow the user to step through the algorithm, stopping after it calls `display()` (learn more about `display` [[here|All-about-display]]). This means that our synchronous algorithms immediately become asynchronous. Were we to run this naïvely in the main thread, it would block the Jupyter kernel, never allowing us to run another cell. Worse, we wouldn't be able to send a message to the backend to unblock it, because the main thread also handles message processing! Clearly, we need to be able to run a function without blocking the main thread.
+One of the things in common to all our widgets is that they allow the user to step through the algorithm, stopping after it calls `display()` (learn more about `display` [[here|All-about-display()]]). This means that our synchronous algorithms immediately become asynchronous. Were we to run this naïvely in the main thread, it would block the Jupyter kernel, never allowing us to run another cell. Worse, we wouldn't be able to send a message to the backend to unblock it, because the main thread also handles message processing! Clearly, we need to be able to run a function without blocking the main thread.
 
 The approach we have taken is to run functions in a separate thread. There are other options, like using processes or making use of generators in the algorithm, but we found this to be the solution that allows for the fewest changes. 
 
