@@ -3,7 +3,7 @@
 
 - [Structure](#structure)
 - [Code Style](#code-style)
-- [Deploying](#deploying)
+= [Upgrading](#upgrading)
 </details>
 
 # Structure
