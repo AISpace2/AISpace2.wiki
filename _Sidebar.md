@@ -1,5 +1,5 @@
 - [[Home]]
-- [[Set Up Develop Environment]]
+- [[Quick Start]]
 - [[Frontend Development|Frontend-Development]]
   - [[Base Graph Visualizer|Base-Graph-Visualizer]]
   - [[Webpack]]
