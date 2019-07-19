@@ -21,8 +21,8 @@ ipython --version # 7.6.1
 
 1. Clone the repo:
     ```sh
-    git clone https://github.com/aispace2/aispace2
-    cd aispace2
+    git clone https://github.com/AISpace2/AISpace2
+    cd AISpace
     ```
 2. Install a development version of the extension:
 
@@ -30,12 +30,6 @@ ipython --version # 7.6.1
     pip3 install -e .
     pip3 install -r requirements-dev.txt
     jupyter labextension install @jupyter-widgets/jupyterlab-manager
-    ```
-    Notice: you might need an older version of jupyter-widgets. See instructions [here](https://github.com/jupyter-widgets/ipywidgets/tree/master/packages/jupyterlab-manager).
-
-    The following output should be shown at the end:
-    ```
-    ✨  Done in xx.xxs.
     ```
 
     This installs the extension locally, and links it to Jupyter. You will only need to do this once. If you are using Anaconda, or on certain configurations, you may need to use `pip` instead of `pip3`. In that case, it is crucial that `pip --version` outputs `python 3.x`, not `python 2.x`. On Windows, make sure you run these commands in the Command Prompt as an administrator.
@@ -45,7 +39,6 @@ ipython --version # 7.6.1
     ```sh
     cd js
     npm install
-    npm run build:dev
     npm run update-lab-extension
     jupyter labextension install
     cd ..
@@ -55,9 +48,16 @@ ipython --version # 7.6.1
 
 # Change the Code
 
-During development, you do not need to refresh the page nor reinstall the Jupyter extension as a result of Python changes, but you will need to restart the kernel (you can use the button in the toolbar at the top of the interface to restart the kernel). 
+Most Python code that is imported in the notebooks is located in `./aipython/` directory. Whenever you make a change to the Python files in it, you need to restart the kernel to let the change take effect. You can use the button in the toolbar at the top of the interface to restart the kernel. 
 
-For frontend changes to take effect, you will need to wait for Webpack to finish recompiling: running `npm update-lab-extension` and then `jupyter labextension install` in `./js` directory. After recompiling, you need to refresh the page.
+Code controlling frontend behavior is located in `./js/` directory. Whenever you make a change to the files in it, you need to recompile them by running:
+
+```
+npm update-lab-extension
+jupyter labextension install
+```
+
+in `./js/` directory. After recompiling, you need to refresh the page.
 
 # Next Steps
 
@@ -65,12 +65,10 @@ Check out the official tutorials on [custom widgets](http://ipywidgets.readthedo
 
 # Debugging
 
-To debug the front-end we suggest printing out what you want to examine (console.log(<input>) or window.alert(<input>)). We currently don't have a way to debug to back-end but to debug the notebook code (lines of code inside of a Jupyter notebook cell), we suggest ipdb
+To debug the frontend we suggest printing out what you want to examine (e.g., `console.log()` or `window.alert()`). We currently don't have a way to debug the backend but to debug the code inside notebook, we suggest using [`ipdb`](https://github.com/gotcha/ipdb). You can install it by running:
 
-Install ipdb via: 
-"pip install ipdb"
+```
+pip install ipdb
+```
 
-Usage:
-import ipdb at the top of the notebook cell then insert "ipdb.set_trace()" before the line you'd like to debug
-
-For executing line by line use "n" and for step into a function use "s" and to exit from debugging prompt use "c".
+To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. To examine line by line use `n`, to step into a function use `s`, and to exit from debugging prompt use `c`.
