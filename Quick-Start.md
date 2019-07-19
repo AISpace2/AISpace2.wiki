@@ -11,12 +11,12 @@
 You will need up-to-date versions of Python 3.3+, [Jupyter](https://jupyter.org), and [Node.js](https://nodejs.org) in order to install this extension for development purposes. Our tested configuration outputs:
 
 ```sh
-python3 --version # Python 3.6.2
-pip3 --version # pip 9.0.1 from ... (python 3.6)
-node --version # v8.4.0
-jupyter --version # 4.3.0
-jupyterlab --version # 0.35.0 (This can be installed using "pip install jupyterlab==0.3.50")
-ipython --version # 7.0.0
+python3 --version # Python 3.6.8
+pip3 --version # pip 19.1.1 from ... (python 3.6)
+node --version # v8.9.4
+jupyter --version # 4.5.0
+jupyter lab --version # 1.0.2
+ipython --version # 7.6.1
 ```
 
 > If you've installed the non-development version of AISpace2 already (by following the [installation guide](https://aispace2.github.io/AISpace2/install.html)), then you will have everything you need except [Node.js](https://docs.npmjs.com/getting-started/installing-node). However, you will need to _uninstall_ that version of AISpace2 before installing the development version by running
