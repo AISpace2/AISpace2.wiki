@@ -11,17 +11,15 @@
 
 # Technologies
 
-All our front-end code uses [TypeScript](http://www.typescriptlang.org/), a typed superset of JavaScript. Even though Jupyter widgets are based on [Backbone](http://backbonejs.org), we use [Vue](https://vuejs.org/) for all our visualizations. The reasoning for this is two-fold: first, Vue works better for the highly interactive visualizations we are building, allowing us to compose reusable components and not worry about data synchronization; and secondly, the visualization layer is intended to be agnostic to what lies underneath. Also, [JupyterLab](https://github.com/jupyterlab/jupyterlab) doesn't use Backbone, so we chose to not glue our application to it. Another gotcha is that we piggyback off of [Bootstrap](http://getbootstrap.com/) for some styling (which is used by Jupyter Notebook), but Bootstrap is used in JupyterLab.
+All our frontend code uses [TypeScript](http://www.typescriptlang.org/), a typed superset of JavaScript. Even though Jupyter widgets are based on [Backbone](http://backbonejs.org), we use [Vue](https://vuejs.org/) for all our visualizations. The reasoning for this is two-fold: firstly, Vue works better for the highly interactive visualizations we are building, allowing us to compose reusable components and not worry about data synchronization; and secondly, the visualization layer is intended to be agnostic to what lies underneath. Also, [JupyterLab](https://github.com/jupyterlab/jupyterlab) doesn't use Backbone, so we chose to not glue our application to it. Another gotcha is that we piggyback off of [Bootstrap](http://getbootstrap.com/) for some styling (which is used by Jupyter Notebook), but Bootstrap is used in JupyterLab.
 
 # Tools
 
 We use [Babel](https://babeljs.io/) to allow us to use cutting-edge JavaScript features, [TSLint](https://palantir.github.io/tslint/) to lint our code, [Prettier](https://prettier.io) for code formatting, and [Webpack](https://webpack.js.org/) to tie everything together (see our [[Webpack setup|Webpack]]).
 
-Note that at the time of this writing, Prettier [does _not_ support formatting of `.vue` files](https://github.com/prettier/prettier/issues/2097). Some editor plugins for prettier, such as the one for Atom, do support this indirectly.
-
 # Scripts
 
-You can run the following by going into the `js/` directory and running `npm run <name>`. For example, to generate a production build, run `npm run build:prod`. Of course, these are in addition to the standard npm commands, like `npm install` or `npm update`.
+You can run the following by going into the `./js/` directory and running `npm run <name>`. For example, to generate a production build, run `npm run build:prod`. Of course, these are in addition to the standard npm commands, like `npm install` or `npm update`.
 
 |Name|Description|
 |------|-----------|
@@ -37,28 +35,28 @@ You can run the following by going into the `js/` directory and running `npm run
 
 # Upgrading
 
-You can update all frontend dependencies by executing `npm upgrade` in the `js/` directory. However, due to the version ranges specified inside `package.json`, some outdated dependencies might not be upgraded. You can verify this by running `npm outdated` and seeing if there is any output. If so, you can choose to upgrade anyways by running `npm install package_name_here@latest` for each package and confirming everything still works as you expect. This will automatically update `package.json` for you to point to the latest versions.
+You can update all frontend dependencies by executing `npm upgrade` in the `./js/` directory. However, due to the version ranges specified inside `package.json`, some outdated dependencies might not be upgraded. You can verify this by running `npm outdated` and seeing if there is any output. If so, you can choose to upgrade anyways by running `npm install package_name@latest` for each package and confirming everything still works as you expect. This will automatically update `package.json` for you to point to the latest versions.
 
 # Analytics Tracking
 
 We have very basic analytics tracking enabled, powered by Google Analytics. It currently tracks which visualizations people use, and the controls they use for each one. This information will help us understand which tools are useful and where we can improve.
 
-You can substitute your own tracking key by editing `js/src/index.ts`. You may also want to do this for the pages hosted on the `gh-pages` branch. Note that analytics are disabled during development by default.
+You can substitute your own tracking key by editing `./js/src/index.ts`. You may also want to do this for the pages hosted on the `gh-pages` branch. Note that analytics are disabled during development by default.
 
 # Troubleshooting
 
-Sometimes you may find that your changes aren't propagating, even after restarting Jupyter, refreshing the page, clearing the cache and making sure no errors were thrown during compilation. This is probably because Jupyter is picking up the previously installed version of AISpace2, instead of your development version. To reset the list of installed extensions, you can run `jupyter labextension list`, note the app dirs, and edit `build_config.json` in settings folder.
+Sometimes you may find that your changes aren't propagating, even after update and installing lab extensions, restarting Jupyter, refreshing the page, clearing the cache and making sure no errors were thrown during compilation. This is probably because Jupyter is picking up the previously installed version of AISpace2, instead of the new version. To reset the list of installed extensions, you can run `jupyter labextension list`, note the `app dir`s, and edit `build_config.json` in `settings` directory.
 
 For example, if you get the following output:
 
 ```
 Known labextensions:
    app dir: /anaconda3/share/jupyter/lab
-        @jupyter-widgets/jupyterlab-manager v0.38.1  enabled  OK
-        aispace2 v0.6.9  enabled  OK*
+        @jupyter-widgets/jupyterlab-manager v1.0.1  enabled  OK
+        aispace2 v0.7.8  enabled  OK*
 
    local extensions:
-        aispace2: /Path/To/File/AISpace2/js
+        aispace2: /PATH/TO/FOLDER/AISpace2/js
 ```
 
 Then you can edit `/anaconda3/share/jupyter/lab/settings/build_config.json`
@@ -69,4 +67,4 @@ Then you can edit `/anaconda3/share/jupyter/lab/settings/build_config.json`
 }
 ```
 
-After that, you should uninstall AISpace2 by executing `pip3 uninstall aispace2` (and perhaps `pip uninstall aispace2` in case you accidentally installed it under Python 2), then re-run the installation procedure. Hopefully your changes are picked up then! 
+After that, you should re-run the installation procedure. Hopefully your changes are picked up then! 
