@@ -5,7 +5,7 @@
   - [[Webpack]]
 - [[Backend Development|Backend-Development]]
   - [[Jupyter Technicalities|Jupyter-Technicalities]]
-  - [[All about `display()`|All-about-display()]]
+  - [All about `display()`](https://github.com/AISpace2/AISpace2/wiki/All-about-display())
 - Guides
   - [[Creating a new Jupyter widget|adding-a-new-jupyter-widget]]
   - [[JSON Bridging|JSON-Bridging]]
