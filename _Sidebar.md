@@ -12,5 +12,5 @@
 - [[Website]]
 - [[Release Procedure]]
 - Useful References
-  - [Custom widgets tutorial](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html)
-  - [Low level widgets tutorial](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Low%20Level.html)
+  - [Custom widgets tutorial](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html){target="_blank"}
+  - [Low level widgets tutorial](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Low%20Level.html){target="_blank"}
