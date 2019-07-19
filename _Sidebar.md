@@ -1,5 +1,5 @@
 - [[Home]]
-- [[Quick Start]]
+- [[Set Up Develop Environment]]
 - [[Frontend Development|Frontend-Development]]
   - [[Base Graph Visualizer|Base-Graph-Visualizer]]
   - [[Webpack]]
@@ -9,7 +9,7 @@
 - Guides
   - [[Creating a new Jupyter widget|adding-a-new-jupyter-widget]]
   - [[JSON Bridging|JSON-Bridging]]
-- [[Website]]
+- [[AISpace2 Website]]
 - [[Release Procedure]]
 - Useful References
   - [Custom widgets tutorial](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html)
