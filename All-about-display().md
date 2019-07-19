@@ -9,16 +9,16 @@
 
 # Introduction
 
-Any algorithm that inherits from `Displayable` receives one thing in common: the `display()` function, which is intended to output the current state of the algorithm and is used as a hook to allow different visualizations to update, whether that be by printing out the text to console or updating interactive widgets, like we do here. Because `display()` is so prevalent across the algorithms, and because how it works can tell us a lot about how we use Jupyter, it is worth dedicating a page to.
+Any algorithm that inherits from `Displayable` receives a method in common: the `display()`, which is intended to output the current state of the algorithm and is used as a hook to allow different visualizations to update, whether that be by printing out the text to console or updating interactive widgets, like we do here. Because `display()` is so prevalent across the algorithms, and because how it works can tell us a lot about how we use Jupyter, it is worth dedicating a page to.
 
-The signature of `display` is as follows:
+The signature of `display()` is as follows:
 ```py
 display(self, level: int, *args, **kwargs)
 ```
 
 # Display Levels
 
-The level of each `display` has specific meaning. It is important to use the right level to ensure stepping through the algorithm will work as the user expects. All higher levels include everything in the levels below it (e.g. level 3 includes the output of level 0-2).
+The level of each `display()` has specific meaning. It is important to use the right level to ensure stepping through the algorithm will work as the user expects. All higher levels include everything in the levels below it (e.g. level 3 includes the output of level 0-2).
 
 |Level|Description|
 |-----|-----------|
@@ -28,13 +28,13 @@ The level of each `display` has specific meaning. It is important to use the rig
 |3|Display more details|
 |4|Display all details|
 
-The levels of display allow users to specify how much detail they want outputted from the algorithm. `Displayable` provides a member `max_display_level` that can be used to configure this behaviour. For example, if `max_display_level = 3`, the implementation of `display` should skip any `display` with level 4.
+The levels of display allow users to specify how much detail they want outputted from the algorithm. `Displayable` provides a member `max_display_level` that can be used to configure this behaviour. For example, if `max_display_level = 3`, the implementation of `display()` should skip any `display()` with level 4.
 
-# Matching `display`
+# Matching `display()`
 
-You will notice that the signature of `display` only specifies `level`, and leaves everything else up to you: this gives a lot of flexibility, but it also means that the code updating the visualization must listen for an _exact_ combination of calls. This is very brittle, but all other proposals, like adding keyword arguments to specify all information needed to update the visualization, add a lot of additional code to each algorithm. In other words, this is basically the least amount of code we can get away with! (We could also use constants, which is a bit indirect for the user, but may be a better option.)
+You will notice that the signature of `display()` only specifies `level`, and leaves everything else up to you: this gives a lot of flexibility, but it also means that the code updating the visualization must listen for an _exact_ combination of calls. This is very brittle, but all other proposals, like adding keyword arguments to specify all information needed to update the visualization, add a lot of additional code to each algorithm. In other words, this is basically the least amount of code we can get away with! (We could also use constants, which is a bit indirect for the user, but may be a better option.)
 
-For example, if we had `display` inside an algorithm:
+For example, if we had this `display()` call inside an algorithm:
 
 ```py
 def func(self):
@@ -58,13 +58,13 @@ You can see how this can break easy, especially with more arguments:
 self.display(3, "Added arc", arc, "to make the frontier", frontier, "with lowest cost", frontier.lowest_cost())
 ```
 
-Yeah.
+For more information examples, see [here](https://aispace2.github.io/AISpace2/tutorial.html#tutorial-faq-what-how-display)
 
 # Blocking
 
-We mentioned in [[Jupyter Technicalities|Jupyter-Technicalities#asynchrony]] how we deal with asynchrony. This is important, because `display` turns our synchronous algorithms into asynchronous ones, by way of waiting for user input to advance to the next `display`.
+We mentioned in [[Jupyter Technicalities|Jupyter-Technicalities#asynchrony]] how we deal with asynchrony. This is important, because `display` turns our synchronous algorithms into asynchronous ones, by way of waiting for user input to advance to the next `display()`.
 
-Let's go into more technical detail. We use [`threading.Event`](https://docs.python.org/3/library/threading.html#event-objects) as a lock to block our thread from continuing execution whenever `display` is called (if the level is right). This is a better approach than polling, because it consumes less resources and doesn't have the problem where, if you set the poll time too long, you still have to wait out the delay for your changes to register.
+Let's go into more technical detail. We use [`threading.Event`](https://docs.python.org/3/library/threading.html#event-objects) as a lock to block our thread from continuing execution whenever `display()` is called (if the level is right). This is a better approach than polling, because it consumes less resources and doesn't have the problem where, if you set the poll time too long, you still have to wait out the delay for your changes to register.
 
 ```py
 import threading
