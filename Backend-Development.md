@@ -36,7 +36,3 @@ The main Python dependency is that of `ipywidgets`, which you can upgrade by run
 ```
 
 Developer requirements (like yapf) should go into `requirements-dev.txt` instead.
-
-# Deploying
-
-If you want every user to be able to install the latest version of AISpace2, you will need to push a new version to the Python Package Index (PyPI). The instructions to do that are found in the `RELEASE.md` file in the root directory.
