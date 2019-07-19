@@ -19,11 +19,6 @@ jupyter lab --version # 1.0.2
 ipython --version # 7.6.1
 ```
 
-> If you've installed the non-development version of AISpace2 already (by following the [installation guide](https://aispace2.github.io/AISpace2/install.html)), then you will have everything you need except [Node.js](https://docs.npmjs.com/getting-started/installing-node). However, you will need to _uninstall_ that version of AISpace2 before installing the development version by running
-> ```
-> pip3 uninstall aispace2
-> ```
-
 1. Clone the repo:
     ```sh
     git clone https://github.com/aispace2/aispace2
