@@ -3,7 +3,7 @@
 
 - [Installation](#installation)
 - [Change the Code](#change-the-code)
-- [Next Steps](#next-steps)
+- [Debug])(#debug)
 </details>
 
 # Installation
@@ -63,7 +63,7 @@ in `./js/` directory. After recompiling, you need to refresh the page.
 
 Check out the official tutorials on [custom widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html) and [low level widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Low%20Level.html) first, then check out our sidebar for more information.
 
-# Debugging
+# Debug
 
 To debug the frontend we suggest printing out what you want to examine (e.g., `console.log()` or `window.alert()`). We currently don't have a way to debug the backend but to debug the code inside notebook, we suggest using [`ipdb`](https://github.com/gotcha/ipdb). You can install it by running:
 
