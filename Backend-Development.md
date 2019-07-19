@@ -1,16 +1,11 @@
 <details>
 <summary><strong>Table of Contents</strong></summary>
 
-- [Quick Start](#quick-start)
 - [Dev Workflow](#dev-workflow)
 - [Structure](#structure)
 - [Code Style](#code-style)
 - [Deploying](#deploying)
 </details>
-
-# Quick Start
-
-Follow the instructions [[here|Quick Start#installation]] to get set up.
 
 # Dev Workflow
 
