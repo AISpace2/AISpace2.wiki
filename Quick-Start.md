@@ -36,6 +36,9 @@ The quickest way to finish the installation is to run the install scripts in `./
 1. Install the pre-requisites, JupyterLab and `ipywidgets`:
 
     ```sh
+    pip3 install jupyterlab==1.0.2
+    pip3 install ipywidgets==7.5.0
+    If you have Jupyter lab and ipy widgets we require Jupyter Lab 1.0.2 and ipywidgets 7.5.0. You can upgrade using:
     pip3 install --upgrade jupyterlab
     pip3 install --upgrade ipywidgets
     ```
