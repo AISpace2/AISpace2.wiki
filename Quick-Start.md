@@ -8,28 +8,45 @@
 
 # Installation
 
-You will need up-to-date versions of Python 3.3+, [Jupyter](https://jupyter.org), and [Node.js](https://nodejs.org) in order to install this extension for development purposes. Our tested configuration outputs:
+You will need [Python 3.3+](https://www.python.org/downloads/), pip3 (which comes with Python 3), and [Node.js](https://nodejs.org/en/download/) 8 in order to install this extension for development purposes. Our tested configuration outputs:
 
 ```sh
 python3 --version # Python 3.6.8
 pip3 --version # pip 19.1.1 from ... (python 3.6)
 node --version # v8.9.4
-jupyter --version # 4.5.0
-jupyter lab --version # 1.0.2
-ipython --version # 7.6.1
 ```
 
-1. Clone the repo:
+We recommend that Node.js version be 8. If your Node.js version is 9 or 10, there might be some unexpected behavior during the installation. In that case you can use Node.js 8 by installing [nvm](https://github.com/nvm-sh/nvm/blob/master/README.md) and running
+
+```sh
+nvm install 8
+nvm use 8
+```
+
+in the same folder as where you will be installing the extension.
+
+Firstly, you need to clone the AISpace2 repository:
+
+```sh
+git clone https://github.com/AISpace2/AISpace2
+```
+
+The quickest way to finish the installation is to run the install scripts in `./installScripts/` directory (see the Step 3 in the [user guide](https://aispace2.github.io/AISpace2/install.html#install)) We will also list all the steps out if you want to see what is done in detail:
+
+1. Install the pre-requisites, JupyterLab and `ipywidgets`:
+
     ```sh
-    git clone https://github.com/AISpace2/AISpace2
+    pip3 install --upgrade jupyterlab
+    pip3 install --upgrade ipywidgets
     ```
+
 2. Install a development version of the extension:
 
     ```sh
     cd /PATH/TO/FOLDER/AISpace2
+    jupyter labextension install @jupyter-widgets/jupyterlab-manager
     pip3 install -r requirements-dev.txt
     pip3 install -e .
-    jupyter labextension install @jupyter-widgets/jupyterlab-manager
     ```
 
     This installs the extension locally, and links it to Jupyter. You will only need to do this once. If you are using Anaconda, or on certain configurations, you may need to use `pip` instead of `pip3`. In that case, it is crucial that `pip --version` outputs `from ... (python 3.x)`, not `python 2.x`. On Windows, make sure you run these commands in the Command Prompt as an administrator.
@@ -44,7 +61,13 @@ ipython --version # 7.6.1
     cd ..
     ```
 
-4. Launch JupyterLab: running `jupyter lab` and choosing a notebook from the `./notebooks/` directory should now work! The extension is now installed and ready for development!
+4. Launch JupyterLab:
+
+    ```sh
+    jupyter lab
+    ```
+
+    and choosing a notebook from the `./notebooks/` directory should now work! The extension is now installed and ready for development!
 
 # Change the Code
 
