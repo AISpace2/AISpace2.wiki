@@ -22,7 +22,7 @@ ipython --version # 7.6.1
 1. Clone the repo:
     ```sh
     git clone https://github.com/AISpace2/AISpace2
-    cd AISpace
+    cd AISpace2
     ```
 2. Install a development version of the extension:
 
