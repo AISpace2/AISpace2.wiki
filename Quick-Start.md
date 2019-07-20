@@ -32,7 +32,7 @@ ipython --version # 7.6.1
     jupyter labextension install @jupyter-widgets/jupyterlab-manager
     ```
 
-    This installs the extension locally, and links it to Jupyter. You will only need to do this once. If you are using Anaconda, or on certain configurations, you may need to use `pip` instead of `pip3`. In that case, it is crucial that `pip --version` outputs `python 3.x`, not `python 2.x`. On Windows, make sure you run these commands in the Command Prompt as an administrator.
+    This installs the extension locally, and links it to Jupyter. You will only need to do this once. If you are using Anaconda, or on certain configurations, you may need to use `pip` instead of `pip3`. In that case, it is crucial that `pip --version` outputs `from ... (python 3.x)`, not `python 2.x`. On Windows, make sure you run these commands in the Command Prompt as an administrator.
 
 3. Build the frontend of the extension:
 
