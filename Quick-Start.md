@@ -27,8 +27,8 @@ ipython --version # 7.6.1
 
     ```sh
     cd /PATH/TO/FOLDER/AISpace2
-    pip3 install -e .
     pip3 install -r requirements-dev.txt
+    pip3 install -e .
     jupyter labextension install @jupyter-widgets/jupyterlab-manager
     ```
 
