@@ -3,7 +3,7 @@
 
 - [Introduction](#introduction)
 - [Display Levels](#display-levels)
-- [Matching `display()`](#matching-display())
+- [Matching `display()`](#matching-display)
 - [Blocking](#blocking)
 </details>
 
