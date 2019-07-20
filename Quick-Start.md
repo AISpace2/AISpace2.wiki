@@ -22,11 +22,11 @@ ipython --version # 7.6.1
 1. Clone the repo:
     ```sh
     git clone https://github.com/AISpace2/AISpace2
-    cd AISpace2
     ```
 2. Install a development version of the extension:
 
     ```sh
+    cd /PATH/TO/FOLDER/AISpace2
     pip3 install -e .
     pip3 install -r requirements-dev.txt
     jupyter labextension install @jupyter-widgets/jupyterlab-manager
@@ -52,7 +52,7 @@ Most Python code that is imported in the notebooks is located in `./aipython/` d
 
 Code controlling frontend behavior is located in `./js/` directory. Whenever you make a change to the files in it, you need to recompile them by running:
 
-```
+```sh
 npm update-lab-extension
 jupyter labextension install
 ```
@@ -63,7 +63,7 @@ in `./js/` directory. After recompiling, you need to refresh the page.
 
 To debug the frontend we suggest printing out what you want to examine (e.g., `console.log()` or `window.alert()`). We currently don't have a way to debug the backend but to debug the code inside notebook, we suggest using [`ipdb`](https://github.com/gotcha/ipdb). You can install it by running:
 
-```
+```sh 
 pip install ipdb
 ```
 
