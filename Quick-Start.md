@@ -14,7 +14,6 @@ You will need [Python 3.3+](https://www.python.org/downloads/), pip3 (which come
 python3 --version # Python 3.6.8
 pip3 --version # pip 19.1.1 from ... (python 3.6)
 node --version # v8.9.4
-jupyter --version
 ```
 
 We recommend that Node.js version be 8. If your Node.js version is 9 or 10, there might be some unexpected behavior during the installation. In that case you can use Node.js 8 by installing [nvm](https://github.com/nvm-sh/nvm/blob/master/README.md) and running
