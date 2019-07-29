@@ -4,30 +4,30 @@
 - [Introduction](#introduction)
 - [The Minimal Setup](#the-minimal-setup)
   - [Python](#python)
-    - [`aispace2/moowidget.py`](#aispace2moowidgetpy)
+    - [`/aispace2/moowidget.py`](#aispace2moowidgetpy)
   - [TypeScript](#typescript)
-    - [`js/src/MooViewerModel.ts`](#jssrcmooviewermodelts)
-    - [`js/src/MooViewer.ts`](#jssrcmooviewerts)
+    - [`/js/src/MooViewerModel.ts`](#jssrcmooviewermodelts)
+    - [`/js/src/MooViewer.ts`](#jssrcmooviewerts)
   - [Exporting](#exporting)
   - [Result](#result)
 - [Adding and Synchronizing State: Python variables to JavaScript](#adding-and-synchronizing-state-python-variables-to-javascript)
-  - [`aispace2/moowidget.py`](#aispace2moowidgetpy)
-  - [`js/src/MooViewerModel.ts`](#jssrcmooviewermodelts)
-  - [`js/src/MooViewer.ts`](#jssrcmooviewerts)
+  - [`/aispace2/moowidget.py`](#aispace2moowidgetpy)
+  - [`/js/src/MooViewerModel.ts`](#jssrcmooviewermodelts)
+  - [`/js/src/MooViewer.ts`](#jssrcmooviewerts)
   - [Result](#result)
 - [JavaScript → Python Communication](#javascript--python-communication)
-  - [`aispace2/moo_widget.py`](#aispace2moo_widgetpy)
-  - [`js/src/MooViewer.ts`](#jssrcmooviewerts)
+  - [`/aispace2/moo_widget.py`](#aispace2moo_widgetpy)
+  - [`/js/src/MooViewer.ts`](#jssrcmooviewerts)
   - [Result](#result)
 - [Python → JavaScript Communication](#python--javascript-communication)
-  - [`js/src/MooViewerModel.ts`](#jssrcmooviewermodelts)
-  - [`js/src/MooViewer.ts`](#jssrcmooviewerts)
-  - [`aispace2/moo_viewer.py`](#aispace2moo_viewerpy)
+  - [`/js/src/MooViewerModel.ts`](#jssrcmooviewermodelts)
+  - [`/js/src/MooViewer.ts`](#jssrcmooviewerts)
+  - [`/aispace2/moo_viewer.py`](#aispace2moo_viewerpy)
   - [Result](#result)
 - [Setting synchronized variables from the frontend](#setting-synchronized-variables-from-the-frontend)
-  - [`js/src/MooViewerModel.ts`](#jssrcmooviewermodelts)
-  - [`aispace2/moowidget.py`](#aispace2moowidgetpy)
-    - [`js/src/MooViewer.ts`](#jssrcmooviewerts)
+  - [`/js/src/MooViewerModel.ts`](#jssrcmooviewermodelts)
+  - [`/aispace2/moowidget.py`](#aispace2moowidgetpy)
+    - [`/js/src/MooViewer.ts`](#jssrcmooviewerts)
   - [Result](#result)
 - [Closing Words](#closing-words)
 </details>
@@ -42,7 +42,7 @@ Let's say we want to add a new widget, called `MooWidget`. Our goal is to be abl
 
 ## Python
 
-### `aispace2/moowidget.py`
+### `/aispace2/moowidget.py`
 
 Let's start by setting up a simple class in Python, which we will refer to as our "backend". Jupyter widgets use [traitlets](http://traitlets.readthedocs.io/en/stable/) tagged with `sync=True` to automatically synchronize their values between frontend and backend. You are free to add variables and properties that don't use traitlets if you don't need them to be synchronized.
 
@@ -68,7 +68,7 @@ All of these class variables, like `_view_name` and `_model_name`, are used by J
 ## TypeScript
 Now, we'll create a corresponding model in the "frontend" that Jupyter will connect with our `MooWidget`. Later on, we'll see how we can access synchronized variables, and how messages can be sent between them in either direction.
 
-### `js/src/MooViewerModel.ts`
+### `/js/src/MooViewerModel.ts`
 
 ```ts
 import * as widgets from "jupyter-js-widgets";
@@ -95,7 +95,7 @@ export default class MooViewerModel extends widgets.DOMWidgetModel {
 
 All of these variable names and values are the same as they are in `MooWidget`, just without the need for traitlets.
 
-### `js/src/MooViewer.ts`
+### `/js/src/MooViewer.ts`
 
 Now we will work on our view, which is ultimately what draws to the screen. `DOMWidgetView` is actually a [Backbone View](http://backbonejs.org/#View), so the available methods you can override are from there. (Similarly, `DOMWidgetModel` is a [Backbone Model](http://backbonejs.org/#Model)).
 
@@ -121,7 +121,7 @@ export default class MooViewer extends widgets.DOMWidgetView {
 
 There's one more thing we have to do: export these classes so they become available. At runtime, Jupyter will attempt to `require()` the exported objects with name `_model_name` and `_view_name`, so if we don't export them, you will get an error that the model/view are not found!
 
-In `js/src/index.ts`, add the new entries:
+In `/js/src/index.ts`, add the new entries:
 
 ```ts
 ...
@@ -158,7 +158,7 @@ we should see "MooMooMooMooMoo". Note how we have to put the instance on the las
 
 To do this, we need to synchronize the value of `moo_multiplier` to our front-end, which would then use it to update what is being displayed.
 
-## `aispace2/moowidget.py`
+## `/aispace2/moowidget.py`
 
 We will add a class variable to represent `moo_multiplier`:
 
@@ -172,7 +172,7 @@ class MooWidget(DOMWidget):
 
 As we mentioned before, by using traitlets and adding `sync=True`, our value will automatically become available to our frontend. The value `1` represents the initial default value. See [here](http://traitlets.readthedocs.io/en/stable/trait_types.html) for a list of all available traitlet types.
 
-## `js/src/MooViewerModel.ts`
+## `/js/src/MooViewerModel.ts`
 
 Now we also add our new variable to the `defaults` section, and add a getter to retrieve it. Using the getter isn't strictly necessary, but provides us with type information. To access the class properties we defined, we use `this.get(var_name)`. 
 
@@ -191,7 +191,7 @@ export default class MooViewerModel extends widgets.DOMWidgetModel {
 }
 ```
 
-## `js/src/MooViewer.ts`
+## `/js/src/MooViewer.ts`
 
 Back in our view, the variable is accessible directly from our model:
 
@@ -211,7 +211,7 @@ export default class MooViewer extends widgets.DOMWidgetView {
 
 Jupyter widgets all have a [`Comm`](http://jupyter-notebook.readthedocs.io/en/latest/comms.html) that allows exchanging arbitrary messages to and from the backend (in Python) and the frontend (in TypeScript). We'll start by seeing how to implement a button on the frontend that, when clicked, sends a message to the backend, which increments `moo_multiplier`.
 
-## `aispace2/moo_widget.py`
+## `/aispace2/moo_widget.py`
 
 A `Comm` is already available by default because we inherited from `DOMWidget`: all we have to do is listen for it.
 
@@ -228,7 +228,7 @@ class MooWidget(DOMWidget):
 
 This expects a message with a payload `{event: string}`.
 
-## `js/src/MooViewer.ts`
+## `/js/src/MooViewer.ts`
 
 All we need to do now is update our template and send a message. This will get received and processed by `_handle_custom_msgs` that we defined above.
 
@@ -264,7 +264,7 @@ export default class MooViewer extends widgets.DOMWidgetView {
 
 We can go the other way as well. There is no need for this in `MooWidget`, so our backend will simply reply whenever it receives a message. Much like before, we set up a listener and send messages to it.
 
-## `js/src/MooViewerModel.ts`
+## `/js/src/MooViewerModel.ts`
 
 Messages sent from Python come to our model. However, it is generally easier to deal with messages in the view instead, because there we can re-render the view. It should be noted that while every backend instance of a Jupyter widget has one corresponding frontend model, there can be many frontend views all sharing that one model (this would be the case if the user chooses to display one instance of an object many times across different cells). What this means is that we can't register the listener whenever a view is created, or we would have duplicate listeners and therefore messages.
 
@@ -286,7 +286,7 @@ export default class MooViewerModel extends widgets.DOMWidgetModel {
 }
 ```
 
-## `js/src/MooViewer.ts`
+## `/js/src/MooViewer.ts`
 
 With the message forwarded, we can listen for them in our views. Here we are expecting the server to send a message of the form `{action: string}`.
 
@@ -303,7 +303,7 @@ export default class MooViewer extends widgets.DOMWidgetView {
 }
 ```
 
-## `aispace2/moo_viewer.py`
+## `/aispace2/moo_viewer.py`
 
 Now all we have to do is send a message.
 
@@ -326,7 +326,7 @@ class MooWidget(DOMWidget):
 
 Our above example of sending a message to update the value of `moo_multiplier` is a bit contrived: we don't need to send a message to update the value of any traitlet we've tagged with `sync=True`. We can instead just update it directly from the frontend! Messages are still useful though if we want to trigger an arbitrary function call in Python, for example, or update internal variables that aren't synchronized.
 
-## `js/src/MooViewerModel.ts`
+## `/js/src/MooViewerModel.ts`
 
 First, we'll add a setter that sets `moo_multiplier`. Once again, this is optional and just provides us with type information. In general, we can set a variable using `set(var_name, value)`.
 
@@ -349,7 +349,7 @@ export default class MooViewerModel extends widgets.DOMWidgetModel {
 }
 ```
 
-## `aispace2/moowidget.py`
+## `/aispace2/moowidget.py`
 
 If we want to be alerted of the changes in values on the Python side, we register an observer:
 
@@ -363,7 +363,7 @@ class MooWidget(DOMWidget):
 
 Now whenever `moo_multiplier` is changed, we will see printed output.
 
-### `js/src/MooViewer.ts`
+### `/js/src/MooViewer.ts`
 
 Finally, we'll update the value of `moo_multiplier` in the frontend:
 
