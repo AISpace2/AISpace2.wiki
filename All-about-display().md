@@ -22,7 +22,7 @@ The level of each `display()` has specific meaning. It is important to use the r
 
 |Level|Description|
 |-----|-----------|
-|0|Display nothing|
+|0|Display nothing. Also stands for Auto Arc Consistency mode in Arc Consistency algorithm.|
 |1|Display solutions (never anything that happens repeatedly)|
 |2|Display the values as they change (little detail through a loop)|
 |3|Display more details|
