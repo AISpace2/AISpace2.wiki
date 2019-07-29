@@ -8,7 +8,7 @@
 
 # Structure
 
-All the Jupyter-specific backend code is inside `./aispace2/`. `./aipython/` contains code from [AIPython](http://aipython.org) and should only be modified alongside the authors of the book; the code is intended to work as-is in the terminal (though they are [minor exceptions](https://aispace2.github.io/AISpace2/tutorial.html#tutorial-faq-relationship-aispace2-aipython)).
+All the Jupyter-specific backend code is inside `/aispace2/`. `/aipython/` contains code from [AIPython](http://aipython.org) and should only be modified alongside the authors of the book; the code is intended to work as-is in the terminal (though they are [minor exceptions](https://aispace2.github.io/AISpace2/tutorial.html#tutorial-faq-relationship-aispace2-aipython)).
 
 Since the backend of AISpace2 is a [Jupyter widget](http://ipywidgets.readthedocs.io/en/latest/index.html), make sure you read up on [custom widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Custom.html) and [low level widgets](http://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Low%20Level.html). These concepts are crucial to understand how messages are passed between the frontend and backend, which enables the interactivity in our visualizations.
 
