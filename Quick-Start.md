@@ -31,7 +31,7 @@ Firstly, you need to clone the AISpace2 repository:
 git clone https://github.com/AISpace2/AISpace2
 ```
 
-The quickest way to finish the installation is to run the install scripts in `./installScripts/` directory (see the Step 3 in the [user guide](https://aispace2.github.io/AISpace2/install.html#install)) We will also list all the steps out if you want to see what is done in detail:
+The quickest way to finish the installation is to run the install scripts in `/installScripts/` directory (see the Step 3 in the [user guide](https://aispace2.github.io/AISpace2/install.html#install)) We will also list all the steps out if you want to see what is done in detail:
 
 1. Install the pre-requisites, JupyterLab and `ipywidgets`:
 
@@ -67,20 +67,20 @@ The quickest way to finish the installation is to run the install scripts in `./
     jupyter lab
     ```
 
-    and choosing a notebook from the `./notebooks/` directory should now work! The extension is now installed and ready for development!
+    and choosing a notebook from the `/notebooks/` directory should now work! The extension is now installed and ready for development!
 
 # Change the Code
 
-Most Python code that is imported in the notebooks is located in `./aipython/` directory. Whenever you make a change to the Python files in it, you need to restart the kernel to let the change take effect. You can use the button in the toolbar at the top of the interface to restart the kernel. 
+Most Python code that is imported in the notebooks is located in `/aipython/` directory. Whenever you make a change to the Python files in it, you need to restart the kernel to let the change take effect. You can use the button in the toolbar at the top of the interface to restart the kernel. 
 
-Code controlling frontend behavior is located in `./js/` directory. Whenever you make a change to the files in it, you need to recompile them by running:
+Code controlling frontend behavior is located in `/js/` directory. Whenever you make a change to the files in it, you need to recompile them by running:
 
 ```sh
 npm update-lab-extension
 jupyter labextension install
 ```
 
-in `./js/` directory. After recompiling, you need to refresh the page.
+in `/js/` directory. After recompiling, you need to refresh the page.
 
 # Debug
 
