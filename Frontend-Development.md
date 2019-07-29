@@ -19,7 +19,7 @@ We use [Babel](https://babeljs.io/) to allow us to use cutting-edge JavaScript f
 
 # Scripts
 
-You can run the following by going into the `./js/` directory and running `npm run <name>`. For example, to generate a production build, run `npm run build:prod`. Of course, these are in addition to the standard npm commands, like `npm install` or `npm update`.
+You can run the following by going into the `/js/` directory and running `npm run <name>`. For example, to generate a production build, run `npm run build:prod`. Of course, these are in addition to the standard npm commands, like `npm install` or `npm update`.
 
 |Name|Description|
 |------|-----------|
@@ -29,19 +29,19 @@ You can run the following by going into the `./js/` directory and running `npm r
 |`build:dev-dll`|Builds [DLLs](Webpack#webpackdlljs). You won't need to run this yourself; it is only used during development, and is run before `dev` or `build:dev`.|
 |`build:prod`|Builds a production version of the extension, then exits. This is run automatically for you if you follow the [release procedure](https://github.com/aispace2/aispace2/blob/master/RELEASE.md).|
 |`update-lab-extension`|Compiles and updates the extension for Jupyter Lab.|
-|`watch`|Compiles and updates the extension for Jupyter Lab automatically if you change any file in `./src` directory.|
+|`watch`|Compiles and updates the extension for Jupyter Lab automatically if you change any file in `/js/src/` directory.|
 |`launch-lab`|Launch Jupyter Lab in watch mode.|
 |`lab-watch`|Launch Jypyter Lab in watch mode and will update the extension when frontend code changes.|
 
 # Upgrading
 
-You can update all frontend dependencies by executing `npm upgrade` in the `./js/` directory. However, due to the version ranges specified inside `package.json`, some outdated dependencies might not be upgraded. You can verify this by running `npm outdated` and seeing if there is any output. If so, you can choose to upgrade anyways by running `npm install package_name@latest` for each package and confirming everything still works as you expect. This will automatically update `package.json` for you to point to the latest versions.
+You can update all frontend dependencies by executing `npm upgrade` in the `/js/` directory. However, due to the version ranges specified inside `package.json`, some outdated dependencies might not be upgraded. You can verify this by running `npm outdated` and seeing if there is any output. If so, you can choose to upgrade anyways by running `npm install package_name@latest` for each package and confirming everything still works as you expect. This will automatically update `package.json` for you to point to the latest versions.
 
 # Analytics Tracking
 
 We have very basic analytics tracking enabled, powered by Google Analytics. It currently tracks which visualizations people use, and the controls they use for each one. This information will help us understand which tools are useful and where we can improve.
 
-You can substitute your own tracking key by editing `./js/src/index.ts`. You may also want to do this for the pages hosted on the `gh-pages` branch. Note that analytics are disabled during development by default.
+You can substitute your own tracking key by editing `/js/src/index.ts`. You may also want to do this for the pages hosted on the `gh-pages` branch. Note that analytics are disabled during development by default.
 
 # Troubleshooting
 
