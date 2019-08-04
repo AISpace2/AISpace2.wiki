@@ -10,7 +10,7 @@
 
 2. Push the gear icon next to the drop down (In the above image the drop down is set to "Launch", select the gear icon to the right).
 
-3. Step 2 should open a file called "launch.json." Paste the following into launch.json
+3. Run Jupyter Lab(Commands to run should be under "Quick Start" in this GitHub Wiki). Step 2 should open a file called "launch.json." Paste the following into launch.json
 ```
 {
     "version": "0.2.0",
