@@ -205,4 +205,5 @@ module.exports = merge.multiple(commonConfig, devConfig);
 
 6. In the dropdown menu in the debugger set it to "Remote debugging" then push the green arrow to the left of it and Google chrome should open the currently running Jupyter server.
 
-Note: For more info on how to debug using VS code debugger check out https://code.visualstudio.com/docs/editor/debugging
+**For more info on how to debug using VS code debugger:**  
+https://code.visualstudio.com/docs/editor/debugging
