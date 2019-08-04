@@ -5,7 +5,7 @@
 * Google Chrome
 
 **Steps:**
-1. Open VS Code and ensure you have the debugger icon on the left menu (in the screen shot below it's the bug icon on the left panel). You may also need VS Code Chrome debugger which you can install by going to "extensions" and search "VS Code Chrome debugger".
+1. Open VS Code and ensure you have the debugger icon on the left menu (in the screen shot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome debugger which you can install by going to "extensions" and search "VS Code Chrome debugger".
 ![](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png)
 
 2. Push the gear icon next to the drop down (In the above image the drop down is set to "Launch", select the gear icon to the right).
