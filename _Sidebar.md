@@ -3,6 +3,7 @@
 - [[Frontend Development|Frontend-Development]]
   - [[Base Graph Visualizer|Base-Graph-Visualizer]]
   - [[Webpack]]
+  - [[Debugging FE and Jupyter Cell]]
 - [[Backend Development|Backend-Development]]
   - [[Jupyter Technicalities|Jupyter-Technicalities]]
   - [All about `display()`](https://github.com/AISpace2/AISpace2/wiki/All-about-display())
@@ -11,4 +12,3 @@
   - [[JSON Bridging|JSON-Bridging]]
 - [[AISpace2 Website]]
 - [[Release Procedure]]
-- [[Debugging AISpace2]]
