@@ -1,26 +1,33 @@
 # Debugging Jupyter Cell Code
-debug the code inside notebook, we suggest using [`ipdb`](https://github.com/gotcha/ipdb). You can install it by running:
+debug the code inside notebook, we suggest using [`ipdb`](https://github.com/gotcha/ipdb). You can install it by running the following command in the command line:
 
 ```sh 
 pip install ipdb
 ```
 
-To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. Type any of the below commands in the bottom line and push enter to use any of the debugging options.
-**Commands:**
-n : Will go to the next line
-s : Will step into the function currently selected
-c : Will Close
-<Variable> : Type in the name of the variable and it'll print out what's currently being stored there.
+To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. A new line will appear that says 'ipdb' and you can type the following commands below to debug.
+**Commands:**  
+n : Will go to the next line  
+s : Will step into the function currently selected  
+c : Will Close  
+To debug a variable simply type in the name of the variable and it'll print out what's currently being stored.
+
+Here's an example of running the debugger
+![](http://www.blog.pythonlibrary.org/wp-content/uploads/2018/10/ipython_debugger.png)
 
 # Debugging the Front-End
 Required:
 * Visual Studio Code
+* VS code Chrome Debugger
+* Google Chrome
 
 **Steps:**
-1. Ensure that VS Code is installed and that you have the debugger icon on the left menu (in the screen shot below it's the bug icon on the left panel)
+1. Open VS Code and ensure you have the debugger icon on the left menu (in the screen shot below it's the bug icon on the left panel). You may also need VS Code Chrome debugger which you can install by going to > "extensions" and search > "VS Code Chrome debugger".
 ![](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png)
-2. Push the gear icon next to the drop down (In the above the drop down is set to "Launch", select the gear icon to the right of that).
-3. Step 2 should open a file called "launch.json." Paste this into launch.json
+
+2. Push the gear icon next to the drop down (In the above image the drop down is set to > "Launch", select the gear icon to the right).
+
+3. Step 2 should open a file called "launch.json." Paste the following into launch.json
 ```
 {
     "version": "0.2.0",
@@ -30,19 +37,23 @@ Required:
             "request": "launch",
             "name": "Remote debugging",
             "sourceMaps": true,
-            "url": "<URL>",
+            "url": "Sample URL",
             "webRoot": "${workspaceFolder}/js",
         }
     ]
   }
 ```
-In the above "<URL" should be set to a specific URL given by Jupyter Notebook. You must have Jupyter Lab running(By typing 'Jupyter lab' in the command line inside the AISpace2 project folder. Then open another terminal or use the VS code terminal and type the command 'Jupyter notebook list' and this will print out something like the following)
+**Notes:** 
+* 'webRoot' should be set to where the 'package.json' file.  
+* "Sample URL" in the above code should be set to a specific URL given by Jupyter. You must have Jupyter running, then open another terminal or use the VS code terminal and type the command 'Jupyter notebook list' and this will print out something like the following.
 ```
 Currently running servers:
 http://localhost:8888/?token=fdfkelfjel233 :: C:\Users\Dylan Yung\Documents\GitHub\AISpace2
 ```
-You need to copy the url (In the above example it's 'http://localhost:8888/?token=fdfkelfjel233') and paste it where "<URL>" is in 'launch.json.' 'Jupyter notebook list' shows all the currently running Jupyter servers and the token is a security parameter to ensure whoever is accessing it is allowed to. So pasting this into launch.json gives VS debugger permission access to Jupyter server.
-4. Open the file 'webpack.labExtension.js' you can find this file by using the hot-keys 'ctrl-p' and searching for that file name. Be sure to set 'mode: "development".' At the time of writing this tutorial this is what my webpack.labExtension.js is set too in full. Not all the below settings might be necessary.
+You need to copy the url (In the above example it's 'http://localhost:8888/?token=fdfkelfjel233') and paste it where > "Sample URL" is in 'launch.json.'  
+'Jupyter notebook list' shows all the currently running Jupyter servers and the token is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into launch.json gives VS debugger permission access to Jupyter server.
+
+4. Open the file 'webpack.labExtension.js' you can find this file by using the VS code hot-keys 'ctrl-p' and searching for that file name. Be sure to set 'mode: "development".' At the time of writing this tutorial this is what my webpack.labExtension.js is set too. Not all the below settings are necessary.
 ```
 const path = require("path");
 const { VueLoaderPlugin } = require("vue-loader");
@@ -149,7 +160,8 @@ module.exports = {
     plugins: [new VueLoaderPlugin()]
 };
 ```
-5. Ensure your 'webpack.development.js' has 'devtools: "inline-source-map".' At the time of writing this tutorial mine is set to the following. Like the Webpack.config.js not all these settings might be required.
+
+5. Ensure your 'webpack.development.js' has 'devtools: "inline-source-map".' At the time of writing this tutorial mine is set to the following. Not all these settings are required.
 ```
 /**
  * Webpack configuration for development.
@@ -207,6 +219,7 @@ if (argv.watch) {
 
 module.exports = merge.multiple(commonConfig, devConfig);
 ```
-6. In the dropdown menu in the debugger set it to "Remote debugging" then push the green arrow to the left of it.
+
+6. In the dropdown menu in the debugger set it to > "Remote debugging" then push the green arrow to the left of it and Google chrome should open the currently running Jupyter server.
 
 Note: For more info on how to debug using VS code debugger check out https://code.visualstudio.com/docs/editor/debugging
