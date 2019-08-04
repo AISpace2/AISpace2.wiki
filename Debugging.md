@@ -15,7 +15,7 @@ To debug a variable simply type in the name of the variable and it'll print out 
 Here's an example of running the debugger
 ![](http://www.blog.pythonlibrary.org/wp-content/uploads/2018/10/ipython_debugger.png)
 
-# Debugging the Front-End
+# Debugging the Typescript files and Vue Components
 Required:
 * Visual Studio Code
 * VS code Chrome Debugger
