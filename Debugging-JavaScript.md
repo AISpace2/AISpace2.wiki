@@ -27,7 +27,7 @@
   }
 ```
 **Notes:** 
-* 'webRoot' should be set to where the 'package.json' file.  
+* 'webRoot' should be set to where the 'package.json' file is, which is 'js' folder.  
 * "Sample URL" in the above code should be set to a specific URL given by Jupyter. You must have Jupyter running, then open another terminal or use the VS code terminal and type the command 'Jupyter notebook list' and this will print out something like the following.
 ```
 Currently running servers:
