@@ -98,7 +98,7 @@ Required:
 * Visual Studio Code
 
 **Steps:**
-1. Ensure that VS Code is install and that you have debugger on the left menu (in the screen shot below it's the bug icon on the left panel)
+1. Ensure that VS Code is installed and that you have the debugger icon on the left menu (in the screen shot below it's the bug icon on the left panel)
 ![](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png)
 2. Push the gear icon next to the drop down (In the above the drop down is set to "Launch", select the gear icon to the right of that).
 3. Step 2 should open a file called "launch.json." Paste this into launch.json
@@ -111,12 +111,18 @@ Required:
             "request": "launch",
             "name": "Remote debugging",
             "sourceMaps": true,
-            "url": "http://localhost:8888/?token=7aeceb04efa397932b83f0f699284e3037a96e82a02c30b6",
+            "url": "<URL>",
             "webRoot": "${workspaceFolder}/js",
         }
     ]
   }
 ```
+In the above "<URL" should be set to a specific URL given by Jupyter Notebook. You must have Jupyter Lab running(By typing 'Jupyter lab' in the command line inside the AISpace2 project folder. Then open another terminal or use the VS code terminal and type the command 'Jupyter notebook list' and this will print out something like the following)
+```
+Currently running servers:
+http://localhost:8888/?token=fdfkelfjel233 :: C:\Users\Dylan Yung\Documents\GitHub\AISpace2
+```
+You need to copy the url (In the above example it's 'http://localhost:8888/?token=fdfkelfjel233') and paste it where "<URL>" is in 'launch.json.' 'Jupyter notebook list' shows all the currently running Jupyter servers and the token is a security parameter to ensure whoever is accessing it is allowed to. So pasting this into launch.json gives VS debugger permission access to Jupyter server.
 4. Open the file 'webpack.labExtension.js' you can find this file by using the hot-keys 'ctrl-p' and searching for that file name. Be sure to set 'mode: "development".' At the time of writing this tutorial this is what my webpack.labExtension.js is set too in full. Not all the below settings might be necessary.
 ```
 const path = require("path");
