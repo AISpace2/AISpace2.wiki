@@ -12,5 +12,5 @@ s : Will step into the function currently selected
 c : Will exit ipdb debugger
 To debug a variable simply type in the name of the variable and it'll print out what's currently being stored.
 
-Here's an example of running the debugger
+Here's an example of running the debugger:
 ![](http://www.blog.pythonlibrary.org/wp-content/uploads/2018/10/ipython_debugger.png)
