@@ -91,7 +91,12 @@ debug the code inside notebook, we suggest using [`ipdb`](https://github.com/got
 pip install ipdb
 ```
 
-To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. To examine line by line use `n`, to step into a function use `s`, and to exit from debugging prompt use `c`.
+To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. Type any of the below commands in the bottom line and push enter to use any of the debugging options.
+**Commands:**
+n : Will go to the next line
+s : Will step into the function currently selected
+c : Will Close
+<Variable> : Type in the name of the variable and it'll print out what's currently being stored there.
 
 **Debugging the Front-End:**
 Required:
