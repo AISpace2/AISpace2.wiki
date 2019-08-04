@@ -144,7 +144,7 @@ module.exports = {
 };
 ```
 
-5. Ensure your 'webpack.development.js' has 'devtools: "inline-source-map".' At the time of writing this tutorial mine is set to the following. Not all these settings are required.
+5. Ensure your 'webpack.development.js' has 'devtools: "inline-source-map".' At the time of writing this tutorial my 'webpack.development.js' is set to the following. Not all these settings are required.
 ```
 /**
  * Webpack configuration for development.
