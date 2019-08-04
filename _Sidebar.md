@@ -4,6 +4,7 @@
   - [[Base Graph Visualizer|Base-Graph-Visualizer]]
   - [[Webpack]]
   - [[Debugging Jupyter Cell]]
+  - [[Debugging JavaScript]]
 - [[Backend Development|Backend-Development]]
   - [[Jupyter Technicalities|Jupyter-Technicalities]]
   - [All about `display()`](https://github.com/AISpace2/AISpace2/wiki/All-about-display())
