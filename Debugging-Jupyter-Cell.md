@@ -9,8 +9,8 @@ To use it, execute `import ipdb` at the top of the notebook cell, then insert `i
 **Commands:**  
 n : Will go to the next line  
 s : Will step into the function currently selected  
-c : Will exit ipdb debugger
-To debug a variable simply type in the name of the variable and it'll print out what's currently being stored.
+c : Will exit ipdb debugger  
+_To debug a variable simply type in the name of the variable and it'll print out what's currently being stored._
 
 Here's an example of running the debugger:
 ![](http://www.blog.pythonlibrary.org/wp-content/uploads/2018/10/ipython_debugger.png)
