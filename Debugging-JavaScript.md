@@ -1,4 +1,4 @@
-# Debugging the Typescript files and Vue Components
+# Debugging Typescript and Vue
 Required:
 * Visual Studio Code
 * VS code Chrome Debugger
