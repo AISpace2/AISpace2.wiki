@@ -34,7 +34,7 @@ Currently running servers:
 http://localhost:8888/?token=fdfkelfjel233 :: C:\Users\Dylan Yung\Documents\GitHub\AISpace2
 ```
 You need to copy the url (In the above example it's 'http://localhost:8888/?token=fdfkelfjel233') and paste it where "Sample URL" is in 'launch.json.'  
-'Jupyter notebook list' shows all the currently running Jupyter servers and the token is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into launch.json gives VS debugger permission access to Jupyter server.
+_'Jupyter notebook list' shows all the currently running Jupyter servers and the token is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into launch.json gives VS debugger permission access to Jupyter server._
 
 4. Open the file 'webpack.labExtension.js' you can find this file by using the VS code hot-keys 'ctrl-p' for Windows or 'command-p' for Mac and searching for that file name. Be sure to set 'mode: "development".' At the time of writing this tutorial this is what my webpack.labExtension.js is set too. Not all the below settings are necessary.
 ```
