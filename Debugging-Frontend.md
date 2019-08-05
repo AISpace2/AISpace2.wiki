@@ -54,7 +54,7 @@ If you'd like having debugging options such as 'step,' 'continue' or 'step-into'
 ```
 
 Notes:
-- `"webRoot"` should be set to the path to the directory where the `package.json` file is, which is the `${workspaceFolder}/js` folder, `${workspaceFolder}` just tells launch to use the folder currently open as the root directory.
+- `"webRoot"` should be set to the path to the directory where the `package.json` file is, which is the `${workspaceFolder}/js` folder, `${workspaceFolder}` just tells launch to use the folder currently open as the root directory. So you should open AISpace2 with VS code to make it the root directory.
 
 4. Run JupyterLab.
 - `"JupyterLab URL"` in the `launch.json` should be set to the specific URL given by JupyterLab. You must have JupyterLab running, then type the command `Jupyter notebook list` and this will print out something like the following:
