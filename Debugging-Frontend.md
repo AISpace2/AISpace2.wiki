@@ -24,19 +24,22 @@ Here's an example of running the debugger:
 ![](http://www.blog.pythonlibrary.org/wp-content/uploads/2018/10/ipython_debugger.png)
 
 # Debugging Typescript and Vue
+
+We provide one way to debug the Typescript and Vue here.
+
 **Required:**
 * Visual Studio Code
-* VS code Chrome Debugger
+* VS Code Chrome Debugger
 * Google Chrome
 
 **Steps:**
-1. Open VS Code and ensure you have the debugger icon on the left menu (in the screen shot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome debugger which you can install by going to "extensions" and search "VS Code Chrome debugger".
+1. Open VS Code and ensure you have the debugger icon on the left menu (in the screenshot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome Debugger which you can install by going to "extensions" and search "VS Code Chrome Debugger."
 ![](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png)
 
-2. Push the gear icon next to the drop down (In the above image the drop down is set to "Launch", select the gear icon to the right).
+2. Click the gear icon right to the drop down (in the above image the drop down is set to "Launch").
 
-3. Run Jupyter Lab(Commands to run should be under "Quick Start" in this GitHub Wiki). Step 2 should open a file called "launch.json." Paste the following into launch.json
-```
+3. Run JupyterLab. Step 2 should open a file called `launch.json.` Paste the following into `launch.json`
+```json
 {
     "version": "0.2.0",
     "configurations": [
@@ -46,7 +49,7 @@ Here's an example of running the debugger:
             "name": "Remote debugging",
             "sourceMaps": true,
             "url": "Sample URL",
-            "webRoot": "${workspaceFolder}/js",
+            "webRoot": "${workspaceFolder}/js"
         }
     ]
   }
