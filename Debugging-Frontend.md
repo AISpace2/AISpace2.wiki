@@ -1,3 +1,10 @@
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Debugging Jupyter Cell Code](#debugging-jupyter-cell-code)
+- [Debugging TypeScript and Vue](#debugging-typescript-and-vue)
+</details>
+
 # Debugging Jupyter Cell Code
 To debug the code inside notebook, we suggest using [`ipdb`](https://github.com/gotcha/ipdb). You can install it by running the following command in the command line:
 
