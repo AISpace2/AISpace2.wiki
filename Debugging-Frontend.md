@@ -38,7 +38,7 @@ We provide one way to debug the Typescript and Vue here.
 
 2. Click the gear icon right to the drop down (in the above image the drop down is set to "Launch").
 
-3. Run JupyterLab. Step 2 should open a file called `launch.json.` Paste the following into `launch.json`:
+3. Run JupyterLab. Step 2 should open a file called `launch.json` Paste the following into `launch.json`:
 
 ```json
 {
