@@ -67,9 +67,9 @@ http://localhost:8888/?token=fdfkelfjel233 :: PATH
 
 You need to copy the URL (in the above example it's `http://localhost:8888/?token=fdfkelfjel233`) and paste it to replace `"JupyterLab URL"`. If you have multiple servers running, make sure you choose the one for the JupyterLab you are currently running. You can first shutdown all other unrelated servers and then re-open the JupyterLab.
 
-`jupyter notebook list` shows all the currently running Jupyter servers and the `token` in the URL is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into `launch.json` gives VS Code Chrome Debugger permission to the Jupyter server.
+`jupyter notebook list` shows all the currently running Jupyter servers and the `token=` in the URL is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into `launch.json` gives VS Code Chrome Debugger permission to the Jupyter server.
 
-4. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` in `/js/webpack.development.js`.
+4. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` or `"source-map"` in `/js/webpack.development.js`.
 
 5. Set the dropdown menu in the debugger to "Remote debugging," then click the green arrow to the left of it and Google Chrome should now open the currently running Jupyter server.
 
