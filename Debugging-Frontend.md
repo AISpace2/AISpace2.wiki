@@ -38,7 +38,8 @@ We provide one way to debug the Typescript and Vue here.
 
 2. Click the gear icon right to the drop down (in the above image the drop down is set to "Launch").
 
-3. Run JupyterLab. Step 2 should open a file called `launch.json.` Paste the following into `launch.json`
+3. Run JupyterLab. Step 2 should open a file called `launch.json.` Paste the following into `launch.json`:
+
 ```json
 {
     "version": "0.2.0",
@@ -48,190 +49,28 @@ We provide one way to debug the Typescript and Vue here.
             "request": "launch",
             "name": "Remote debugging",
             "sourceMaps": true,
-            "url": "Sample URL",
-            "webRoot": "${workspaceFolder}/js"
+            "url": "JupyterLab URL",
+            "webRoot": "PATH/TO/FOLDER/js"
         }
     ]
   }
 ```
-**Notes:** 
-* 'webRoot' should be set to where the 'package.json' file is, which is 'js' folder.  
-* "Sample URL" in the above code should be set to a specific URL given by Jupyter. You must have Jupyter running, then open another terminal or use the VS code terminal and type the command 'Jupyter notebook list' and this will print out something like the following.
-```
+
+Notes:
+- `"webRoot"` should be set to the path to the directory the `package.json` file is, which is the `/js` folder.  
+- `"JupyterLab URL"` in the above code should be set to the specific URL given by JupyterLab. You must have JupyterLab running, then type the command `Jupyter notebook list` and this will print out something like the following:
+
+```sh
 Currently running servers:
-http://localhost:8888/?token=fdfkelfjel233 :: C:\Users\Dylan Yung\Documents\GitHub\AISpace2
-```
-You need to copy the url (In the above example it's 'http://localhost:8888/?token=fdfkelfjel233') and paste it where "Sample URL" is in 'launch.json.'  
-_'Jupyter notebook list' shows all the currently running Jupyter servers and the token is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into launch.json gives VS debugger permission access to Jupyter server._
-
-4. Open the file 'webpack.labExtension.js' you can find this file by using the VS code hot-keys 'ctrl-p' for Windows or 'command-p' for Mac and searching for that file name. Be sure to set 'mode: "development".' At the time of writing this tutorial this is what my webpack.labExtension.js is set too. Not all the below settings are necessary.
-```
-const path = require("path");
-const { VueLoaderPlugin } = require("vue-loader");
-
-const babelLoader = {
-  loader: "babel-loader",
-  options: {
-    cacheDirectory: true
-  }
-};
-
-const tsLoader = [
-  babelLoader,
-  {
-    loader: "ts-loader",
-    options: {
-      appendTsSuffixTo: [/\.vue$/],
-      silent: true,
-      transpileOnly: process.env.NODE_ENV !== "production"
-    }
-  }
-];
-
-module.exports = {
-    /**
-     * Bundle for the notebook containing the custom widget views and models.
-     *
-     * This bundle contains the implementation for the custom widget views and custom widget.
-     * It must be an AMD module to work with Jupyter.
-     */
-    mode: "development",
-    entry: ["babel-polyfill", "./src/index.ts"],
-    output: {
-      filename: "labExtension.js",
-      path: path.resolve(__dirname),
-      libraryTarget: "amd"
-    },
-    module: {
-      rules: [
-        {
-          test: /\.ts$/,
-          include: [path.join(__dirname, "./src")],
-          use: tsLoader
-        },
-        {
-          test: /\.js$/,
-          include: [path.join(__dirname, "./src")],
-          use: [babelLoader]
-        },
-        {
-          test: /\.vue$/,
-          include: [path.join(__dirname, "./src")],
-          use: [
-            {
-              loader: "vue-loader",
-              options: {
-                loaders: {
-                  ts: tsLoader
-                }
-              }
-            }
-          ]
-        },
-        {
-          test: /\.html$/,
-          include: [path.join(__dirname, "./src")],
-          use: [
-            {
-              loader: "html-loader"
-            }
-          ]
-        },
-        {
-          test: /\.css$/,
-          include: [path.join(__dirname, "./src")],
-          use: [
-            "style-loader",
-            { loader: "css-loader", options: { importLoaders: 1 } },
-            {
-              loader: "postcss-loader",
-              options: {
-                plugins: loader => [require("autoprefixer")()]
-              }
-            }
-          ]
-        },
-        {
-          test: /\.json$/,
-          include: [path.join(__dirname, "./src")],
-          loader: "json-loader"
-        }
-      ]
-    },
-    resolve: {
-      extensions: [".vue", ".ts", ".js"],
-      alias: {
-        vue$: "vue/dist/vue.esm.js"
-      }
-    },
-    externals: ["@jupyter-widgets/base", "underscore"],
-    performance: {
-        hints: false
-    },
-    plugins: [new VueLoaderPlugin()]
-};
+http://localhost:8888/?token=fdfkelfjel233 :: PATH
 ```
 
-5. Ensure your 'webpack.development.js' has 'devtools: "inline-source-map".' At the time of writing this tutorial my 'webpack.development.js' is set to the following. Not all these settings are required.
-```
-/**
- * Webpack configuration for development.
- *
- * Contains plugins and settings that make development a better experience.
- */
+You need to copy the URL (in the above example it's `http://localhost:8888/?token=fdfkelfjel233`) and paste it to replace `"JupyterLab URL"`. If you have multiple servers running, make sure you choose the one for the JupyterLab you are currently running. You can first shutdown all other unrelated servers and then re-open the JupyterLab.
 
-const webpack = require("webpack");
-const merge = require("webpack-merge");
-const fs = require("fs");
-const { execSync } = require("child_process");
-const path = require("path");
-const argv = require("yargs").argv;
+`Jupyter notebook list` shows all the currently running Jupyter servers and the `token` in the URL is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into `launch.json` gives VS Code Chrome Debugger permission to the Jupyter server._
 
-const commonConfig = require("./webpack.common.js");
-const DashboardPlugin = require("webpack-dashboard/plugin");
-const ForkTsCheckerWebpackPlugin = require("fork-ts-checker-webpack-plugin");
+4. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` in `/js/webpack.development.js`.
 
-if (!fs.existsSync(path.resolve(__dirname, "vendor", "vendor-manifest.json"))) {
-  // This _should_ exist, since we run the command for you when you run `npm run dev`
-  console.log(
-    "Vendor files not found. Running 'npm run build:dev-dll' for you..."
-  );
-  execSync("npm run build:dev-dll");
-  console.log("Done generating vendor files.");
-}
+5. Set the dropdown menu in the debugger to "Remote debugging," then click the green arrow to the left of it and Google Chrome should now open the currently running Jupyter server.
 
-const devConfig = {
-  mode: "development",
-  devtool: "inline-source-map",
-  main: {
-    plugins: [
-      new webpack.DefinePlugin({
-        "process.env.NODE_ENV": JSON.stringify("development")
-      }),
-      new webpack.DllReferencePlugin({
-        context: ".",
-        manifest: require("./vendor/vendor-manifest.json")
-      }),
-      new ForkTsCheckerWebpackPlugin({
-        tslint: true,
-        async: false,
-        silent: true
-      })
-    ]
-  }
-};
-
-// Only enable the dashboard plugin if --watch is specified
-// The dashboard plugin annoyingly doesn't allow webpack to exit,
-// so we only enable it with --watch, which doesn't exit anyways
-if (argv.watch) {
-  devConfig.main.plugins.push(new DashboardPlugin());
-}
-
-module.exports = merge.multiple(commonConfig, devConfig);
-```
-
-6. In the dropdown menu in the debugger set it to "Remote debugging" then push the green arrow to the left of it and Google chrome should open the currently running Jupyter server.
-
-**For more info on how to debug using VS code debugger:**  
-https://code.visualstudio.com/docs/editor/debugging
+For more information on how to debug using VS Code Debugger: see [here](https://code.visualstudio.com/docs/editor/debugging).
