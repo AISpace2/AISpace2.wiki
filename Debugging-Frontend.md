@@ -30,12 +30,12 @@ If you'd like having debugging options such as 'step,' 'continue' or 'step-into'
 * Google Chrome
 
 **Steps:**
-1. Open VS Code and ensure you have the debugger icon on the left menu (in the screenshot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome Debugger which you can install by going to "extensions" and search "VS Code Chrome Debugger."
+1. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` or `"source-map"` in `/js/webpack.development.js`. After this is done you will have to open a terminal in the `js` folder and rebuild the front-end component of AISpace2 using commands `npm run update-lab-extension` and `jupyter labextension install`
+
+2. Open VS Code and ensure you have the debugger icon on the left menu (in the screenshot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome Debugger which you can install by going to "extensions" and search "VS Code Chrome Debugger."
 ![](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png)
 
-2. Click the gear icon right to the drop down (in the above image the drop down is set to "Launch").
-
-3. Run JupyterLab. Step 2 should open a file called `launch.json` Paste the following into `launch.json`:
+3. Click the gear icon right to the drop down (in the above image the drop down is set to "Launch"). This should open a file called `launch.json` Paste the following into `launch.json`:
 
 ```json
 {
@@ -47,15 +47,17 @@ If you'd like having debugging options such as 'step,' 'continue' or 'step-into'
             "name": "Remote debugging",
             "sourceMaps": true,
             "url": "JupyterLab URL",
-            "webRoot": "PATH/TO/FOLDER/js"
+            "webRoot": "${workspaceFolder}/js"
         }
     ]
 }
 ```
 
 Notes:
-- `"webRoot"` should be set to the path to the directory where the `package.json` file is, which is the `/js` folder.  
-- `"JupyterLab URL"` in the above code should be set to the specific URL given by JupyterLab. You must have JupyterLab running, then type the command `Jupyter notebook list` and this will print out something like the following:
+- `"webRoot"` should be set to the path to the directory where the `package.json` file is, which is the `${workspaceFolder}/js` folder, `${workspaceFolder}` just tells launch to use the folder currently open as the root directory.
+
+4. Run JupyterLab.
+- `"JupyterLab URL"` in the `launch.json` should be set to the specific URL given by JupyterLab. You must have JupyterLab running, then type the command `Jupyter notebook list` and this will print out something like the following:
 
 ```sh
 Currently running servers:
@@ -65,8 +67,6 @@ http://localhost:8888/?token=fdfkelfjel233 :: PATH
 You need to copy the URL (in the above example it's `http://localhost:8888/?token=fdfkelfjel233`) and paste it to replace `"JupyterLab URL"`. If you have multiple servers running, make sure you choose the one for the JupyterLab you are currently running. You can first shutdown all other unrelated servers and then re-open the JupyterLab.
 
 `jupyter notebook list` shows all the currently running Jupyter servers and the `token=` in the URL is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into `launch.json` gives VS Code Chrome Debugger permission to the Jupyter server.
-
-4. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` or `"source-map"` in `/js/webpack.development.js`.
 
 5. Set the dropdown menu in the debugger to "Remote debugging," then click the green arrow to the left of it and Google Chrome should now open the currently running Jupyter server.
 
