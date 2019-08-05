@@ -3,7 +3,7 @@
 - [[Frontend Development|Frontend-Development]]
   - [[Base Graph Visualizer|Base-Graph-Visualizer]]
   - [[Webpack]]
-  - [[Debugging Jupyter Cell]]
+  - [[Debugging Frontend]]
   - [[Debugging TypeScript and Vue]]
 - [[Backend Development|Backend-Development]]
   - [[Jupyter Technicalities|Jupyter-Technicalities]]
