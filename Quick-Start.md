@@ -3,7 +3,6 @@
 
 - [Installation](#installation)
 - [Change the Code](#change-the-code)
-- [Debug](#debug)
 </details>
 
 # Installation
