@@ -24,7 +24,7 @@ If you'd like having debugging options such as 'step,' 'continue' or 'step-into'
 [Here is a tutorial on debugging notebooks with PDB](https://www.blog.pythonlibrary.org/2018/10/17/jupyter-notebook-debugging/)
 
 # Debugging Typescript and Vue
-**Require:**
+**Required:**
 * Visual Studio Code
 * VS Code Chrome Debugger
 * Google Chrome
