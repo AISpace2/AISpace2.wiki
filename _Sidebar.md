@@ -4,7 +4,6 @@
   - [[Base Graph Visualizer|Base-Graph-Visualizer]]
   - [[Webpack]]
   - [[Debugging Frontend]]
-  - [[Debugging TypeScript and Vue]]
 - [[Backend Development|Backend-Development]]
   - [[Jupyter Technicalities|Jupyter-Technicalities]]
   - [All about `display()`](https://github.com/AISpace2/AISpace2/wiki/All-about-display())
