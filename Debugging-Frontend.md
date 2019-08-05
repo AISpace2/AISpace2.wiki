@@ -12,8 +12,9 @@ To debug the code inside notebook, we suggest using [`ipdb`](https://github.com/
 pip install ipdb
 ```
 
-To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. A new line will appear that says `ipdb>` and you can type the following commands below to debug.  
-**Commands:**  
+To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. A new line will appear that says `ipdb>` and you can type the following commands below to debug.
+
+**Commands:**
 n : Go to the next line  
 s : Step into the function currently selected  
 c : Exit ipdb debugger  
@@ -27,7 +28,7 @@ Here's an example of running the debugger:
 
 We provide one way to debug the Typescript and Vue here.
 
-**Required:**
+**Require:**
 * Visual Studio Code
 * VS Code Chrome Debugger
 * Google Chrome
