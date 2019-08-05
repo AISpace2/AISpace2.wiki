@@ -15,12 +15,9 @@ pip install ipdb
 To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. A new line will appear that says `ipdb>` and you can type the following commands below to debug.
 
 **Commands:**
-
-n: Go to the next line
-
-s: Step into the function currently selected
-
-c: Exit ipdb debugger
+- n: Go to the next line
+- s: Step into the function currently selected
+- c: Exit ipdb debugger
 
 To debug a variable simply type in the name of the variable and it'll print out what's currently being stored.
 
