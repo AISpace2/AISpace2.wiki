@@ -13,8 +13,7 @@ To debug the code inside notebook, we suggest using [`ipdb`](https://github.com/
 pip install ipdb
 ```
 
-To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. A new line will appear that says `ipdb>` and you can type the following commands below to debug.
-
+To use it, execute `import ipdb` at the top of the notebook cell, then insert `ipdb.set_trace()` before the line you'd like to debug. A new line will appear that says `ipdb>.`  
 To debug a variable simply type in the name of the variable and it'll print out what's currently being stored.
 
 Here's an example of running the debugger:
