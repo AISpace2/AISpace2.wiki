@@ -35,7 +35,7 @@ We provide one way to debug the Typescript and Vue using Visual Studio Code Chro
 **Steps:**
 1. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` or `"source-map"` in `/js/webpack.development.js`. After this is done you will have to open a terminal in the `js` folder and rebuild the front-end component of AISpace2 using commands `npm run update-lab-extension` and `jupyter labextension install`.
 
-2. Open AISpace2 directory in VS Code and ensure you have the debugger icon on the left menu (in the screenshot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome Debugger which you can install by going to "extensions" and search "VS Code Chrome Debugger."
+2. Open `AISpace2` directory in VS Code and ensure you have the debugger icon on the left menu (in the screenshot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome Debugger which you can install by going to "extensions" and search "VS Code Chrome Debugger."
 ![](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png)
 
 3. Click the gear icon right to the drop down (in the above image the drop down is set to "Launch"). This should open a file called `launch.json` Paste the following into `launch.json`:
