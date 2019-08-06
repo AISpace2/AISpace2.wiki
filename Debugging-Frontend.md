@@ -20,17 +20,20 @@ Here's an example of running the debugger:
 ![](http://www.blog.pythonlibrary.org/wp-content/uploads/2018/10/ipython_debugger.png)
 
 ### PDB
-If you'd like having debugging options such as 'step,' 'continue' or 'step-into' you may also use [`pdb`](https://docs.python.org/3/library/pdb.html).  
-[Here is a tutorial on debugging notebooks with PDB](https://www.blog.pythonlibrary.org/2018/10/17/jupyter-notebook-debugging/)
+If you'd like having debugging options such as "step," "continue" or "step-into" you may also use [`pdb`](https://docs.python.org/3/library/pdb.html).  
+A tutorial on debugging notebooks with PDB can be found [here](https://www.blog.pythonlibrary.org/2018/10/17/jupyter-notebook-debugging/).
 
 # Debugging Typescript and Vue
+
+We provide one way to debug the Typescript and Vue using Visual Studio Code Chrome Debugger here.
+
 **Required:**
 * Visual Studio Code
 * VS Code Chrome Debugger
 * Google Chrome
 
 **Steps:**
-1. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` or `"source-map"` in `/js/webpack.development.js`. After this is done you will have to open a terminal in the `js` folder and rebuild the front-end component of AISpace2 using commands `npm run update-lab-extension` and `jupyter labextension install`
+1. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` or `"source-map"` in `/js/webpack.development.js`. After this is done you will have to open a terminal in the `js` folder and rebuild the front-end component of AISpace2 using commands `npm run update-lab-extension` and `jupyter labextension install`.
 
 2. Open VS Code and ensure you have the debugger icon on the left menu (in the screenshot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome Debugger which you can install by going to "extensions" and search "VS Code Chrome Debugger."
 ![](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png)
