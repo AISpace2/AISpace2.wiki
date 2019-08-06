@@ -57,19 +57,19 @@ We provide one way to debug the Typescript and Vue using Visual Studio Code Chro
 ```
 
 Notes:
-- `"webRoot"` should be set to the path to the directory where the `package.json` file is, which is the `${workspaceFolder}/js` folder, `${workspaceFolder}` just tells launch to use the folder currently open as the root directory. So you should open AISpace2 with VS code to make it the root directory.
+- `"webRoot"` should be set to the path to the directory where `package.json` is, which is the `${workspaceFolder}/js` folder, `${workspaceFolder}` tells `launch.json` to use the currently open folder by VS Code as the root directory.
 
 4. Run JupyterLab.
-- `"JupyterLab URL"` in the `launch.json` should be set to the specific URL given by JupyterLab. You must have JupyterLab running, then type the command `Jupyter notebook list` and this will print out something like the following:
+- `"JupyterLab URL"` in the `launch.json` should be set to the specific URL running AISpace2. You must have JupyterLab with AISpace2 running, then type the command `Jupyter notebook list` and this will print out something like the following:
 
 ```sh
 Currently running servers:
 http://localhost:8888/?token=fdfkelfjel233 :: PATH
 ```
 
-You need to copy the URL (in the above example it's `http://localhost:8888/?token=fdfkelfjel233`) and paste it to replace `"JupyterLab URL"` inside of `launch.json`. If you have multiple servers running, make sure you choose the one for the JupyterLab you are currently running. You can first shutdown all other unrelated servers and then re-open the JupyterLab.
+You need to copy the URL (in the above example it's `http://localhost:8888/?token=fdfkelfjel233`) and paste it to replace `"JupyterLab URL"` inside of `launch.json`. If you have multiple servers running, make sure you choose the one for the JupyterLab you are currently running AISpace2 on.
 
-`jupyter notebook list` shows all the currently running Jupyter servers and the `token=` in the URL is a security parameter to ensure whoever is accessing it is allowed to. Pasting that link into `launch.json` gives VS Code Debugger permission to the Jupyter server.
+`jupyter notebook list` shows all the currently running Jupyter servers and the `token=` in the URL is a security parameter to ensure whatever application is accessing it is allowed to. Pasting that link into `launch.json` gives VS Code Debugger permission to the Jupyter server.
 
 5. Set the dropdown menu in the debugger to "Remote debugging," then click the green arrow to the left of it and Google Chrome should now open the currently running Jupyter server.
 
