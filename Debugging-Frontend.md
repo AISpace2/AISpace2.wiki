@@ -40,7 +40,7 @@ npm run update-lab-extension
 jupyter labextension install
 ```
 
-2. Open our project directory in VS Code and ensure you have the debugger icon on the left menu (in the screenshot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome Debugger, which you can install by going to "extensions" and search "VS Code Chrome Debugger."
+2. Open root AISpace2 project directory in VS Code and ensure you have the debugger icon on the left menu (in the screenshot below it's the highlighted icon on the left panel that's shaped like a crossed out bug). You may also need VS Code Chrome Debugger, which you can install by going to "extensions" and searching "VS Code Chrome Debugger."
 ![](https://code.visualstudio.com/assets/docs/editor/debugging/debugging_hero.png)
 
 3. Click the gear icon right to the drop-down menu (in the above image the drop-down menu is set to "Launch"). This should open a file called `launch.json`. Paste the following into `launch.json`:
@@ -61,7 +61,7 @@ jupyter labextension install
 }
 ```
 
-Note: `"JupyterLab URL"` in the `launch.json` should be set to the specific URL running AISpace2. You must have JupyterLab running, then execute the command `Jupyter notebook list` and this will print out something like the following:
+Note: `"JupyterLab URL"` in the `launch.json` should be set to the specific URL running AISpace2. You must have JupyterLab running, then execute the command `Jupyter notebook list` from a separate terminal and this will print out something like the following:
 
 ```sh
 Currently running servers:
