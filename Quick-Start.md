@@ -75,7 +75,7 @@ Most Python code that is imported in the notebooks is located in `/aipython/` di
 Code controlling frontend behavior is located in `/js/` directory. Whenever you make a change to the files in it, you need to recompile them by running:
 
 ```sh
-npm update-lab-extension
+npm run update-lab-extension
 jupyter labextension install
 ```
 
