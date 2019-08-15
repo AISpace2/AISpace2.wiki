@@ -33,7 +33,7 @@ We provide one way to debug the Typescript and Vue using Visual Studio Code Chro
 * Google Chrome
 
 **Steps:**
-1. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` or `"source-map"` in `/js/webpack.development.js`. If you make any modifications to files in `/js/` make sure to re-build the frontend by running the following commands from a terminal opened in the `/js/` folder of the project.
+1. Ensure the `mode` has been set to  `"development"` in `/js/webpack.labExtension.js`, and `devtool` has been set to `"inline-source-map"` or `"source-map"` in `/js/webpack.development.js`. If you make any modifications to files in `/js/` make sure to re-build the frontend by running the following commands from command line opened in the `/js/` folder of the project.
 
 ```sh
 npm run update-lab-extension
@@ -61,7 +61,7 @@ jupyter labextension install
 }
 ```
 
-Note: `"JupyterLab URL"` in the `launch.json` should be set to the specific URL running AISpace2. You must have JupyterLab running, then execute the command `Jupyter notebook list` from a separate terminal and this will print out something like the following:
+Note: `"JupyterLab URL"` in the `launch.json` should be set to the specific URL running AISpace2. You must have JupyterLab running, then execute the command `Jupyter notebook list` from a separate command line and this will print out something like the following:
 
 ```sh
 Currently running servers:
